@@ -36,7 +36,7 @@
     }
     body.evenement-page .event-jump-list {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
     }
     body.evenement-page .event-jump-link,
@@ -73,6 +73,9 @@
       flex: 0 0 68px;
       object-fit: cover;
       border-radius: 10px;
+    }
+    body.evenement-page .event-jump-link img.festival-sponsors-thumb {
+      height: 68px;
     }
     body.evenement-page .event-jump-link span {
       min-width: 0;
@@ -224,7 +227,93 @@
     body.evenement-page .palmares-posters--row img {
       width: 110px;
     }
+    .festival-sponsors-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(20px, 4vw, 48px);
+    }
+    body.evenement-page .festival-sponsors-card {
+      box-sizing: border-box;
+      max-width: min(936px, 100%);
+      padding: clamp(18px, 4vw, 38px);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.5;
+    }
+    .festival-sponsors-card p {
+      max-width: 52ch;
+      margin: 0 0 14px;
+    }
+    .festival-sponsors-card .festival-sponsors-date {
+      color: var(--brand);
+      font-weight: 700;
+    }
+    .festival-sponsors-card h2.event-banner-title {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+      gap: 12px;
+      font-size: clamp(1.25rem, 3.1vw, 1.65rem);
+    }
+    .festival-sponsors-title-photo {
+      display: block;
+      width: clamp(64px, 10vw, 104px);
+      height: auto;
+      border-radius: 10px;
+    }
+    .festival-sponsors-reserve,
+    .festival-sponsors-reserve:visited {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .festival-sponsors-reserve:hover {
+      background: #882523;
+    }
+    .festival-sponsors-archive {
+      display: grid;
+      gap: 16px;
+      max-width: 32rem;
+    }
+    .festival-sponsors-archive h3 {
+      margin: 0;
+      font: 1.25rem/1.3 "FixelExtraBold", sans-serif;
+    }
+    .festival-sponsors-archive figure {
+      margin: 0;
+    }
+    .festival-sponsors-archive img {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      height: auto;
+      border: 1px solid #e1dcd4;
+      border-radius: 8px;
+    }
+    .festival-sponsors-archive figcaption {
+      margin-top: 5px;
+      color: #454042;
+      font-size: 0.95rem;
+    }
+    .festival-sponsors-archive-link,
+    .festival-sponsors-archive-link:visited {
+      justify-self: start;
+      color: var(--brand);
+      font-weight: 700;
+    }
+    .festival-sponsors-card a:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 3px;
+    }
     @media (max-width: 700px) {
+      .festival-sponsors-card {
+        grid-template-columns: 1fr;
+      }
       body.evenement-page .event-jump-list {
         display: flex;
         overflow-x: auto;
@@ -312,7 +401,11 @@
     <main class="event-content" role="main">
       <nav class="event-jump-nav" aria-label="Choisir un événement">
         <div class="event-jump-list">
-          <a class="event-jump-link" href="#concours-courts-metrages-2027" aria-current="true">
+          <a class="event-jump-link" href="#partenaires-festival-2027" aria-current="true">
+            <img class="festival-sponsors-thumb" src="images/festival-2027-ane-gros-plan.jpg" width="68" height="68" alt="" decoding="async">
+            <span>Soutenir le festival 2027</span>
+          </a>
+          <a class="event-jump-link" href="#concours-courts-metrages-2027">
             <img src="images/concours-courts-metrages-2027-vignette.webp?v=20261020-02" width="68" height="78" alt="" decoding="async">
             <span>Concours de courts-métrages 2027</span>
           </a>
@@ -326,6 +419,27 @@
           </a>
         </div>
       </nav>
+      <section id="partenaires-festival-2027" aria-labelledby="festival-sponsors-title">
+        <div class="event-banner festival-sponsors-card">
+          <div>
+            <p class="festival-sponsors-date">Du <time datetime="2027-02-26">26 février</time> au <time datetime="2027-03-07">7 mars 2027</time></p>
+            <h2 class="event-banner-title" id="festival-sponsors-title">
+              <img class="festival-sponsors-title-photo" src="images/festival-2027-ane-gros-plan.jpg" width="384" height="384" alt="" decoding="async">
+              <span>Associez votre structure au festival «&nbsp;Carbonne fait son cinéma&nbsp;»</span>
+            </h2>
+            <p>Soutenez le festival en réservant un encart publicitaire. Le visuel de votre entreprise ou de votre structure paraîtra dans les pages du programme 2027.</p>
+            <a class="festival-sponsors-reserve" href="https://www.helloasso.com/associations/cine-carbonne/boutiques/encarts-publicitaires-festival-cine-carbonne-2027">Réserver un encart publicitaire</a>
+          </div>
+          <section class="festival-sponsors-archive" aria-labelledby="festival-sponsors-archive-title">
+            <h3 id="festival-sponsors-archive-title">Le programme 2026</h3>
+            <figure>
+              <img src="images/programme-festival-2026-couverture.webp" width="1000" height="705" alt="Carbonne fait son cinéma, 15e édition, du 6 au 15 février 2026. Une grenouille est assise dans un fauteuil de cinéma, entourée d’animaux." decoding="async">
+              <figcaption>Couverture du programme</figcaption>
+            </figure>
+            <a class="festival-sponsors-archive-link" href="festival/Prog-CFSC-2026.pdf" target="_blank" rel="noopener">Consulter le programme 2026 en ligne (PDF)</a>
+          </section>
+        </div>
+      </section>
       <section class="short-film-contest" id="concours-courts-metrages-2027" aria-labelledby="short-film-contest-title">
         <div class="short-film-contest-shell">
           <header class="short-film-contest-header">
@@ -450,4 +564,3 @@
 </body>
 
 </html>
-
