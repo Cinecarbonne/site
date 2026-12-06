@@ -1,142 +1,7 @@
 [
   {
-    "title": "Scrooge",
-    "poster": "https://fr.web.img4.acsta.net/img/ee/1d/ee1d9a9f275b9d7332cf8dff0c5dfd27.jpg",
-    "alt": "Affiche de Scrooge",
-    "source": "allocine",
-    "match_title": "Scrooge",
-    "release_date": "2026-11-11",
-    "match_score": 1.0
-  },
-  {
-    "title": "Camembert",
-    "poster": "https://fr.web.img6.acsta.net/img/de/01/de019123ff2a620ecfc2c45bc743ab01.jpg",
-    "alt": "Affiche de Camembert",
-    "source": "allocine",
-    "match_title": "Camembert",
-    "release_date": "2026-11-18",
-    "match_score": 1.0
-  },
-  {
-    "title": "Ulya",
-    "poster": "https://fr.web.img3.acsta.net/img/a6/15/a615219c778a4c61d3cd95a7fb4f2271.jpg",
-    "alt": "Affiche de Ulya",
-    "source": "allocine",
-    "match_title": "Ulya",
-    "release_date": "",
-    "match_score": 1.0
-  },
-  {
-    "title": "Weed eaters",
-    "poster": "https://fr.web.img5.acsta.net/img/e2/8f/e28f3589f8192ca2d9f272f174a73d0b.jpg",
-    "alt": "Affiche de Weed eaters",
-    "source": "allocine",
-    "match_title": "Weed Eaters",
-    "release_date": "2026-11-18",
-    "match_score": 1.0
-  },
-  {
-    "title": "Peleliu : Guerre au paradis",
-    "poster": "https://fr.web.img5.acsta.net/img/47/bf/47bf36e60737dab0acd99992d6097b0c.jpeg",
-    "alt": "Affiche de Peleliu : Guerre au paradis",
-    "source": "allocine",
-    "match_title": "Peleliu : Guerre au paradis",
-    "release_date": "2026-11-18",
-    "match_score": 1.0
-  },
-  {
-    "title": "Paper tiger",
-    "poster": "https://fr.web.img6.acsta.net/img/1b/6d/1b6dc1a4bbc7a3ae72b48a29cff63b90.jpg",
-    "alt": "Affiche de Paper tiger",
-    "source": "allocine",
-    "match_title": "Paper Tiger",
-    "release_date": "2026-11-25",
-    "match_score": 1.0
-  },
-  {
-    "title": "Billie A lacroisée des mondes",
-    "poster": "https://fr.web.img5.acsta.net/img/e1/e2/e1e26762a29dabe9fec6d1bf189bb4fa.jpg",
-    "alt": "Affiche de Billie A lacroisée des mondes",
-    "source": "allocine",
-    "match_title": "Billie, à la croisée des mondes",
-    "release_date": "2026-11-25",
-    "match_score": 0.9831
-  },
-  {
-    "title": "Le Noël d'Ernest et Célestine",
-    "poster": "https://fr.web.img5.acsta.net/img/bb/1e/bb1e2999f5a2305fa567bb78eb90bfdc.jpg",
-    "alt": "Affiche de Le Noël d'Ernest et Célestine",
-    "source": "allocine",
-    "match_title": "Le Noël d'Ernest et Célestine",
-    "release_date": "2026-11-25",
-    "match_score": 1.0
-  },
-  {
-    "title": "Astérix Le royaume de Nubie",
-    "poster": "https://fr.web.img5.acsta.net/img/5d/82/5d822abd6caebdff0b065a16e93b7f76.jpg",
-    "alt": "Affiche de Astérix Le royaume de Nubie",
-    "source": "allocine",
-    "match_title": "Astérix - Le Royaume de Nubie",
-    "release_date": "2026-12-02",
-    "match_score": 1.0
-  },
-  {
-    "title": "Claude",
-    "poster": "https://fr.web.img2.acsta.net/img/b7/f6/b7f650930a6305c714ac9650be38bc4c.jpg",
-    "alt": "Affiche de Claude",
-    "source": "allocine",
-    "match_title": "Claude",
-    "release_date": "2026-12-02",
-    "match_score": 1.0
-  },
-  {
-    "title": "Mon fils président",
-    "poster": "https://fr.web.img2.acsta.net/img/f8/25/f825b352d6167e959bf9e1ff5c54f681.jpg",
-    "alt": "Affiche de Mon fils président",
-    "source": "allocine",
-    "match_title": "Mon fils président",
-    "release_date": "2026-12-02",
-    "match_score": 1.0
-  },
-  {
-    "title": "Un peu avant minuit",
-    "poster": "https://fr.web.img2.acsta.net/img/6d/9f/6d9fa130d4f69259a5b7534fb748d186.jpg",
-    "alt": "Affiche de Un peu avant minuit",
-    "source": "allocine",
-    "match_title": "Un peu avant minuit",
-    "release_date": "2026-12-02",
-    "match_score": 1.0
-  },
-  {
-    "title": "Changer l'eau des fleurs",
-    "poster": "https://fr.web.img6.acsta.net/img/03/32/0332a2d334cbea8daf1ef07ddbe68a6f.jpg",
-    "alt": "Affiche de Changer l'eau des fleurs",
-    "source": "allocine",
-    "match_title": "Changer l'eau des fleurs",
-    "release_date": "2026-12-09",
-    "match_score": 1.0
-  },
-  {
-    "title": "Wildwood la prophétie de la forêt",
-    "poster": "https://fr.web.img3.acsta.net/img/eb/7b/eb7bc0115e792026f287c2f9bbc08faf.jpg",
-    "alt": "Affiche de Wildwood la prophétie de la forêt",
-    "source": "allocine",
-    "match_title": "Wildwood la prophétie de la forêt",
-    "release_date": "2026-12-09",
-    "match_score": 1.0
-  },
-  {
-    "title": "Mariage au goût d'orange",
-    "poster": "https://fr.web.img6.acsta.net/img/e4/65/e46560836364159c235fce3ee157efa4.jpg",
-    "alt": "Affiche de Mariage au goût d'orange",
-    "source": "allocine",
-    "match_title": "Mariage au goût d'orange",
-    "release_date": "",
-    "match_score": 1.0
-  },
-  {
     "title": "Le chat chapeauté",
-    "poster": "https://fr.web.img6.acsta.net/img/8c/df/8cdf9a29af5057fae2b92fd675917010.jpg",
+    "poster": "https://fr.web.img6.acsta.net/img/f6/50/f6509a9e13b24278f5961d06bbbbf393.jpg",
     "alt": "Affiche de Le chat chapeauté",
     "source": "allocine",
     "match_title": "Le Chat chapeauté",
@@ -144,48 +9,183 @@
     "match_score": 1.0
   },
   {
-    "title": "Dune : Troisième partie",
-    "poster": "https://fr.web.img2.acsta.net/img/21/29/2129fe829e43bdd836a3219ee3636b3c.jpg",
-    "alt": "Affiche de Dune : Troisième partie",
+    "title": "Dune",
+    "poster": "https://fr.web.img6.acsta.net/pictures/21/08/10/12/20/4633954.jpg",
+    "alt": "Affiche de Dune",
     "source": "allocine",
-    "match_title": "Dune : Troisième partie",
-    "release_date": "2026-12-16",
+    "match_title": "Dune",
+    "release_date": "2021-09-15",
     "match_score": 1.0
   },
   {
-    "title": "Avengers Domsday",
-    "poster": "https://fr.web.img4.acsta.net/img/d3/5f/d35f9f0615c4f5113709105a3590b362.jpg",
-    "alt": "Affiche de Avengers Domsday",
+    "title": "I play Rocky",
+    "poster": "https://fr.web.img3.acsta.net/img/c9/87/c987728956b7340e22556d9a7502af9d.jpg",
+    "alt": "Affiche de I play Rocky",
     "source": "allocine",
-    "match_title": "Avengers: Doomsday",
-    "release_date": "2026-12-16",
-    "match_score": 0.9697
-  },
-  {
-    "title": "La bola negra",
-    "poster": "https://fr.web.img2.acsta.net/img/2a/aa/2aaaeec1f24dd816fb91b12be2a8d8d9.jpg",
-    "alt": "Affiche de La bola negra",
-    "source": "allocine",
-    "match_title": "La Bola Negra",
-    "release_date": "2026-12-16",
+    "match_title": "I Play Rocky",
+    "release_date": "2026-12-23",
     "match_score": 1.0
   },
   {
-    "title": "Carmen l'oiseau rebelle",
-    "poster": "https://fr.web.img6.acsta.net/img/82/96/82969ffb61835e6d309161ec46daf0b9.jpg",
-    "alt": "Affiche de Carmen l'oiseau rebelle",
+    "title": "Angry birds La grande envolée",
+    "poster": "https://fr.web.img5.acsta.net/img/ab/52/ab526f846201e888649223195b50d77d.jpg",
+    "alt": "Affiche de Angry birds La grande envolée",
     "source": "allocine",
-    "match_title": "Carmen, l’oiseau rebelle",
-    "release_date": "2026-12-16",
+    "match_title": "Angry Birds - La grande envolée",
+    "release_date": "2026-12-23",
     "match_score": 1.0
   },
   {
-    "title": "Je vois des immeubles tomber comme la foudre",
-    "poster": "https://fr.web.img3.acsta.net/img/0f/72/0f7231618812ecb4ee56717bf781855d.jpg",
-    "alt": "Affiche de Je vois des immeubles tomber comme la foudre",
+    "title": "Le procès",
+    "poster": "https://fr.web.img6.acsta.net/pictures/22/12/14/08/54/2821801.jpg",
+    "alt": "Affiche de Le procès",
     "source": "allocine",
-    "match_title": "Je vois des immeubles tomber comme la foudre",
-    "release_date": "2026-12-16",
+    "match_title": "Le Procès",
+    "release_date": "1962-12-21",
+    "match_score": 1.0
+  },
+  {
+    "title": "The education of Jane Cumming",
+    "poster": "https://fr.web.img3.acsta.net/img/fa/74/fa74a414819f062d47a7e4557351ce0f.jpg",
+    "alt": "Affiche de The education of Jane Cumming",
+    "source": "allocine",
+    "match_title": "The Education Of Jane Cumming",
+    "release_date": "2026-12-23",
+    "match_score": 1.0
+  },
+  {
+    "title": "Une famille de Singapour",
+    "poster": "https://fr.web.img6.acsta.net/img/50/d6/50d69c8413c032b690454fca5aa236e6.jpg",
+    "alt": "Affiche de Une famille de Singapour",
+    "source": "allocine",
+    "match_title": "Une famille de Singapour",
+    "release_date": "2026-12-23",
+    "match_score": 1.0
+  },
+  {
+    "title": "L'homme qui s'envola",
+    "poster": "https://fr.web.img3.acsta.net/img/8b/ca/8bca462d9e107ceacccff8e106e52baa.jpg",
+    "alt": "Affiche de L'homme qui s'envola",
+    "source": "allocine",
+    "match_title": "L’Homme qui s’envola",
+    "release_date": "2026-12-30",
+    "match_score": 1.0
+  },
+  {
+    "title": "Un monde entre nous",
+    "poster": "https://fr.web.img2.acsta.net/img/4b/80/4b80d2ea202a480020dc7f12813f75e8.jpg",
+    "alt": "Affiche de Un monde entre nous",
+    "source": "allocine",
+    "match_title": "Un Monde entre nous",
+    "release_date": "2026-12-30",
+    "match_score": 1.0
+  },
+  {
+    "title": "Neuf temples vers le ciel",
+    "poster": "https://fr.web.img4.acsta.net/img/61/3f/613f5db7551b94cc327c07408b1a2a97.jpg",
+    "alt": "Affiche de Neuf temples vers le ciel",
+    "source": "allocine",
+    "match_title": "9 Temples vers le ciel",
+    "release_date": "2026-12-30",
+    "match_score": 0.9
+  },
+  {
+    "title": "En haut de la pile",
+    "poster": "https://fr.web.img5.acsta.net/img/2f/b3/2fb330ab0e5d0db7c34337ff630b42a4.jpg",
+    "alt": "Affiche de En haut de la pile",
+    "source": "allocine",
+    "match_title": "En haut de la pile",
+    "release_date": "2027-01-06",
+    "match_score": 1.0
+  },
+  {
+    "title": "Werwulf la bête maudite",
+    "poster": "https://fr.web.img6.acsta.net/img/ce/26/ce26d4103b6ce3af22abfca7d36bb8f5.jpg",
+    "alt": "Affiche de Werwulf la bête maudite",
+    "source": "allocine",
+    "match_title": "Werwulf : La Bête Maudite",
+    "release_date": "2027-01-06",
+    "match_score": 1.0
+  },
+  {
+    "title": "Les jours d'après",
+    "poster": "https://fr.web.img6.acsta.net/img/08/fd/08fd1e58bb2cd1ba9e2645b8999e5112.jpg",
+    "alt": "Affiche de Les jours d'après",
+    "source": "allocine",
+    "match_title": "Les Jours d’après",
+    "release_date": "2027-01-06",
+    "match_score": 1.0
+  },
+  {
+    "title": "Le joueur",
+    "poster": "https://fr.web.img5.acsta.net/img/62/d9/62d9a682d16714dd0712006fc6ab0cf7.jpg",
+    "alt": "Affiche de Le joueur",
+    "source": "allocine",
+    "match_title": "Le Joueur",
+    "release_date": "2027-01-06",
+    "match_score": 1.0
+  },
+  {
+    "title": "Coeur secret",
+    "poster": "https://fr.web.img6.acsta.net/img/02/f0/02f0bb9447ee4d89944a4292dbe8b78c.jpg",
+    "alt": "Affiche de Coeur secret",
+    "source": "allocine",
+    "match_title": "Coeur secret",
+    "release_date": "2027-01-06",
+    "match_score": 1.0
+  },
+  {
+    "title": "Le fils idéal",
+    "poster": "https://fr.web.img2.acsta.net/img/81/29/812944570524fa34debcf9a87075e026.jpg",
+    "alt": "Affiche de Le fils idéal",
+    "source": "allocine",
+    "match_title": "Le Fils idéal",
+    "release_date": "2027-01-06",
+    "match_score": 1.0
+  },
+  {
+    "title": "Le faux soir",
+    "poster": "https://fr.web.img5.acsta.net/img/a5/a4/a5a4d6dc634565dcbd1bebcd51108405.jpg",
+    "alt": "Affiche de Le faux soir",
+    "source": "allocine",
+    "match_title": "Le Faux Soir",
+    "release_date": "2027-01-13",
+    "match_score": 1.0
+  },
+  {
+    "title": "Gentle monster",
+    "poster": "https://fr.web.img6.acsta.net/img/1f/2b/1f2b9719a25a4354900d7f0bba863167.jpg",
+    "alt": "Affiche de Gentle monster",
+    "source": "allocine",
+    "match_title": "Gentle Monster",
+    "release_date": "2027-01-13",
+    "match_score": 1.0
+  },
+  {
+    "title": "Lord of war 2",
+    "poster": "https://fr.web.img6.acsta.net/img/ec/ba/ecbaec0943b4ab9f0e9836e8226be59c.jpg",
+    "alt": "Affiche de Lord of war 2",
+    "source": "allocine",
+    "match_title": "Lord of War 2",
+    "release_date": "2027-01-13",
+    "match_score": 1.0
+  },
+  {
+    "title": "Chercheurs",
+    "poster": "https://fr.web.img2.acsta.net/img/2c/66/2c66b58050158aab8053535112cf2492.jpg",
+    "alt": "Affiche de Chercheurs",
+    "source": "allocine",
+    "match_title": "Chercheurs",
+    "release_date": "2027-01-13",
+    "match_score": 1.0
+  },
+  {
+    "title": "Call me Queen",
+    "poster": "https://fr.web.img6.acsta.net/img/2d/28/2d28a05103ff5e3326306f91f8d90b72.jpg",
+    "alt": "Affiche de Call me Queen",
+    "source": "allocine",
+    "match_title": "Call Me Queen",
+    "release_date": "2027-01-13",
     "match_score": 1.0
   }
 ]
