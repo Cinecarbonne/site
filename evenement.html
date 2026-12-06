@@ -8,6 +8,7 @@
   <link rel="preload" href="fonts/BarlowSemiCondensed-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/carousel.css?v=20261015-01">
   <link rel="stylesheet" href="css/navigation.css?v=20261206-01">
+  <link rel="stylesheet" href="css/evenement-menu.css?v=20261206-01">
   <style>
     @font-face {
       font-family: "KeedyBold";
@@ -31,37 +32,54 @@
       font-display: swap;
     }
     body.evenement-page .recruit-banner {
+      box-sizing: border-box;
+      max-width: none;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      grid-template-areas:
+        "title artwork"
+        "copy artwork";
+      grid-template-rows: auto 1fr;
+      align-items: start;
+      gap: 12px clamp(18px, 3vw, 36px);
+      padding: clamp(18px, 3vw, 32px);
+      font-size: clamp(16px, 2vw, 20px);
       scroll-margin-top: 20px;
     }
-    body.evenement-page h2.event-banner-title {
-      margin: 0 0 6px;
+    body.evenement-page .recruit-banner .event-banner-title {
+      grid-area: title;
+      margin: 0;
+      font-size: clamp(24px, 3vw, 36px);
       line-height: 1.2;
     }
-    body.evenement-page .recruit-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
     body.evenement-page .recruit-text {
-      flex: 1 1 auto;
+      grid-area: copy;
       min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    body.evenement-page .recruit-text p {
+      margin: 0;
+    }
+    body.evenement-page .recruit-text p + p {
+      margin-top: 0.75em;
+    }
+    body.evenement-page .recruit-text a {
+      color: var(--brand);
+      font-weight: 700;
     }
     body.evenement-page .recruit-photo {
-      width: 180px;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
+      grid-area: artwork;
+      align-self: center;
+      display: block;
+      width: 100%;
+      height: auto;
       border-radius: 14px;
-      flex: 0 0 auto;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
     }
     @media (max-width: 820px) {
       body.evenement-page .recruit-banner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      body.evenement-page .recruit-photo {
-        width: 150px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "title" "artwork" "copy";
+        grid-template-rows: auto;
       }
     }
   </style>
@@ -103,17 +121,24 @@
         <a href="cinema.html" class="hero-link">Le cin&eacute;ma</a>
       </nav>
     </div>
-    <main class="event-content" role="main">
+    <main class="event-content" role="main" data-event-menu>
       <div class="event-banner recruit-banner" id="recrutement" role="region" aria-labelledby="recrutement-title">
+        <h2 class="event-banner-title" id="recrutement-title">Le cinéma recrute</h2>
+        <img class="recruit-photo" src="images/recrutement-guichet-bd-raye-768.webp" width="1536" height="1024"
+          srcset="images/recrutement-guichet-bd-raye-768.webp 768w, images/recrutement-guichet-bd-raye-1152.webp 1152w, images/recrutement-guichet-bd-raye.webp 1536w"
+          sizes="(max-width: 820px) calc(100vw - 80px), (max-width: 1150px) 48vw, 560px"
+          alt="Une caissière aux lunettes rectangulaires et au gilet rayé tend des billets par l’ouverture du guichet vitré." decoding="async">
         <div class="recruit-text">
-          <h2 class="event-banner-title" id="recrutement-title">Le cinéma recrute</h2>
-          Nous recherchons une/un <strong>caissière/caissier</strong>. Il faut être motivé(e) et disponible, à l'aise avec la gestion d'une caisse informatisée, vous pouvez venir nous voir directement au cinéma avant une séance ou nous écrire à <strong>cinecarbonne@gmail.com</strong>
+          <p><strong>Rejoignez notre équipe de bénévoles pour tenir la caisse une semaine sur cinq.</strong> Vous accueillerez le public et utiliserez la caisse informatisée pour délivrer les billets.</p>
+          <p>La semaine de permanence demande une vraie disponibilité aux horaires des séances. Au guichet, on voit défiler tout Carbonne et on a le plaisir de discuter avec les spectateurs.</p>
+          <p>Vous prendrez aussi part à la vie du cinéma, entre soirées, festivals et projets collectifs. En contrepartie de votre engagement à la caisse, vous pourrez voir gratuitement tous les films de la programmation.</p>
+          <p>Ça vous tente ? Passez nous voir au cinéma avant une séance ou écrivez-nous à <a href="mailto:cinecarbonne@gmail.com">cinecarbonne@gmail.com</a>.</p>
         </div>
-        <img class="recruit-photo" src="images/caissier-e.jpg" alt="Annonce recrutement caissière ou caissier" loading="lazy" decoding="async">
       </div>
     </main>
   </div>
   <script src="js/liens-festival.js?v=20261206-01" defer></script>
+  <script src="js/evenement-menu.js?v=20261206-01" defer></script>
 </body>
 
 </html>
