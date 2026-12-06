@@ -66,16 +66,18 @@ test('actual programme renderer uses the shared rule', () => {
   const source = fs.readFileSync(path.join(root, 'js/carousel.js'), 'utf8');
   const fn = source.slice(source.indexOf('  function renderList(list) {'), source.indexOf('  async function loadJSON('));
   const rendered = [];
+  const searchable = [];
   const context = { window: { CineSeances: { upcoming: items => helper.upcoming(items, '2026-11-08T22:00:00Z') } },
     document: { createDocumentFragment: () => ({ items: [], appendChild(s) { this.items.push(s); } }) },
     strip: { replaceChildren(fragment) { rendered.push(...fragment.items); } },
     posterObserver: null, programmeStatus: {},
     updateCalendarData() {}, calendarOverlay: null, hidePanel() {}, renderColumn: s => s,
-    requestFitCaps() {}, openPanel() {} };
+    indexProgrammeSearch(list) { searchable.push(...list); }, requestFitCaps() {}, openPanel() {} };
   vm.runInNewContext(fn + '\nrenderList(input);', { ...context,
     input: [session('2026-11-07'), session('2026-11-08')] });
   assert.equal(rendered.length, 1);
   assert.equal(rendered[0].date, '2026-11-08');
+  assert.deepEqual(searchable, rendered);
 });
 
 test('HTML loads the date helper before the programme script', () => {

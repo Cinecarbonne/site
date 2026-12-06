@@ -26,6 +26,13 @@ python outils/excel_to_json.py
 
 ## Operations mensuelles
 
+Le programme fournit les URL des affiches et des photos, comme auparavant. Pour les
+visuels AlloCiné et TMDB dont le CDN propose plusieurs tailles, le navigateur choisit
+automatiquement une variante sur les petits écrans tactiles (640 px et moins) selon leur densité.
+Sur ordinateur et pour les autres sources, le site garde le fichier habituel. Si une
+variante échoue, le site revient au fichier habituel. Il n'y a pas d'étape de traitement
+d'images à lancer avec le programme du mois suivant.
+
 Source Google Sheet par defaut:
 
 ```text

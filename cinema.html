@@ -7,6 +7,7 @@
   <link rel="preload" href="fonts/Keedy Bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/BarlowSemiCondensed-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/carousel.css?v=20260331-03">
+  <link rel="stylesheet" href="css/navigation.css?v=20261206-01">
   <style>
     @font-face {
       font-family: "KeedyBold";
@@ -42,8 +43,10 @@
   </script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/CC-32.png">
+  <link rel="stylesheet" href="css/cinema.css?v=20261206-03">
   <meta charset="utf-8" />
-  <title>Cin&eacute; Carbonne &mdash; Le cin&eacute;ma</title>
+  <title>Tarifs, adresse et accès | Ciné Carbonne</title>
+  <meta name="description" content="Préparez votre sortie à Ciné Carbonne : tarifs, carte d’adhésion, adresse, plan d’accès et coordonnées du cinéma associatif.">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 </head>
 
@@ -58,24 +61,18 @@
           <span class="brand-link">Cin&eacute; Carbonne</span>
         </h1>
       </div>
-      <nav class="hero-nav" aria-label="Navigation principale">
-        <div class="hero-nav-row">
-          <a href="index.html" class="hero-link">Programme</a>
-          <span class="hero-sep">&middot;</span>
-          <a href="evenement.html" class="hero-link">&Eacute;v&eacute;nements</a>
-          <span class="hero-sep">&middot;</span>
-          <a href="scolaires.html" class="hero-link">Scolaires</a>
-        </div>
-        <div class="hero-nav-row">
-          <a href="cinema.html" class="hero-link is-active">Le cin&eacute;ma</a>
-          <span class="hero-sep">&middot;</span>
-          <a href="accessibilite.html" class="hero-link">Accessibilit&eacute;</a>
-        </div>
+      <nav class="hero-nav hero-nav--columns" aria-label="Navigation principale">
+        <a href="index.html" class="hero-link">Programme</a>
+        <a href="evenement.html" class="hero-link">&Eacute;v&eacute;nements</a>
+        <a href="festival.html" class="hero-link">Festival</a>
+        <a href="accessibilite.html" class="hero-link">Accessibilit&eacute;</a>
+        <a href="scolaires.html" class="hero-link">Scolaires</a>
+        <a href="cinema.html" class="hero-link is-active" aria-current="page">Le cin&eacute;ma</a>
       </nav>
     </div>
 
     <main role="main">
-      <div class="cinema-container">
+      <div class="cinema-container cinema-container-overview">
         <section class="cinema-info" aria-label="Informations pratiques">
           <div class="cinema-info-card">
             <div>
@@ -84,44 +81,67 @@
             </div>
             <div class="cinema-contact">
               <h3>Infos pratiques</h3>
-              <span class="cinema-divider" aria-hidden="true"></span>
               <div>Centre Socio-Culturel du bois de Castres<br>5 route de Lacaugne &ndash; 31390 Carbonne</div>
-              <div><a href="mailto:cinecarbonne@gmail.com">cinecarbonne@gmail.com</a></div>
               <div class="social-links">
+                <a class="social-link" href="mailto:cinecarbonne@gmail.com">
+                  <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="#4285f4" d="M2 7.5 6 10v10H3.5A1.5 1.5 0 0 1 2 18.5z"/>
+                    <path fill="#34a853" d="m18 10 4-2.5v11a1.5 1.5 0 0 1-1.5 1.5H18z"/>
+                    <path fill="#ea4335" d="M6 4.5 12 9l6-4.5v5L12 14l-6-4.5z"/>
+                    <path fill="#c5221f" d="M2 5.5a1.7 1.7 0 0 1 2.7-1.4L6 5v5L2 7.5z"/>
+                    <path fill="#fbbc04" d="m18 5 1.3-.9A1.7 1.7 0 0 1 22 5.5v2L18 10z"/>
+                  </svg>
+                  <span>cinecarbonne@gmail.com</span>
+                </a>
                 <a class="social-link facebook" href="https://www.facebook.com/cinefol" target="_blank" rel="noopener" aria-label="Facebook Cin&eacute; Carbonne">
                   <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.77 7.46H14.5V5.6c0-.9.6-1.1 1-1.1h3.19V.5L14.3.5C10.47.5 9.6 3.0 9.6 5.2v2.26H6.5v4h3.1V24h4.9V11.5h3.3l.99-4.04z"/></svg>
-                  Facebook
+                  <span>Facebook</span>
                 </a>
                 <a class="social-link instagram" href="https://www.instagram.com/cinecarbonneofficiel" target="_blank" rel="noopener" aria-label="Instagram Cin&eacute; Carbonne">
                   <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5z M12 7.25A4.75 4.75 0 1 1 7.25 12 4.75 4.75 0 0 1 12 7.25zm0 1.5A3.25 3.25 0 1 0 15.25 12 3.25 3.25 0 0 0 12 8.75zm5.1-3.1a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg>
-                  Instagram
+                  <span>Instagram</span>
                 </a>
               </div>
+              <section class="cinema-tarifs" id="tarifs" aria-labelledby="cinema-tarifs-titre">
+                <h4 id="cinema-tarifs-titre">Tarifs</h4>
+                <p class="cinema-prix"><span>Plein <strong>7&nbsp;€</strong></span><span>Réduit <strong>5&nbsp;€</strong></span></p>
+                <p class="cinema-tarifs-conditions">Tarif réduit jusqu’à 26 ans, étudiants, demandeurs d’emploi et bénéficiaires du RSA.</p>
+                <p>Chaque semaine, une séance au tarif unique de <strong>4,50&nbsp;€</strong>.</p>
+                <p><strong>Carte d’adhésion&nbsp;: 15&nbsp;€.</strong> Inclut une place gratuite, puis <strong>5&nbsp;€ sur tous les films pendant un an</strong>.</p>
+              </section>
             </div>
           </div>
         </section>
 
         <section class="cinema-section">
           <div class="cinema-card">
-            <div class="cinema-block">
-              <h3>Un cin&eacute;ma pour tous</h3>
-              <p>Cr&eacute;&eacute;e en 2000, l'association Cin&eacute; Carbonne, s'est fix&eacute;e pour but &laquo; le maintien et le d&eacute;veloppement du cin&eacute;ma &agrave; Carbonne &raquo; dans la perspective d'&eacute;largir l'offre culturelle en milieu rural, de cr&eacute;er du lien social, un lieu d'&eacute;changes, de convivialit&eacute; et de divertissement.<br><br>Chaque semaine, plus de dix s&eacute;ances sont propos&eacute;es autour d'une programmation riche et &eacute;clectique qui s'adresse &agrave; tous les publics. Certains films sont projet&eacute;s en avant-premi&egrave;re ; des rencontres avec des r&eacute;alisateurs ou autres intervenants sont r&eacute;guli&egrave;rement organis&eacute;es.<br><br>La salle de cin&eacute;ma peut accueillir 174 personnes.<br>Il est accessible aux personnes handicap&eacute;es (agr&eacute;ment pour 6 fauteuils roulants)</p>
+            <nav class="cinema-tabs" aria-label="Découvrir le cinéma" data-cinema-tabs>
+              <a href="#cinema-pour-tous">Un cinéma pour tous</a>
+              <a href="#cinema-benevole">Cinéma bénévole</a>
+              <a href="#cinema-festivals">Festivals</a>
+            </nav>
+            <div id="cinema-pour-tous">
+              <div class="cinema-block">
+                <h3>Un cin&eacute;ma pour tous</h3>
+                <p>Cr&eacute;&eacute;e en 2000, l'association Cin&eacute; Carbonne, s'est fix&eacute;e pour but &laquo; le maintien et le d&eacute;veloppement du cin&eacute;ma &agrave; Carbonne &raquo; dans la perspective d'&eacute;largir l'offre culturelle en milieu rural, de cr&eacute;er du lien social, un lieu d'&eacute;changes, de convivialit&eacute; et de divertissement.<br><br>Chaque semaine, plus de dix s&eacute;ances sont propos&eacute;es autour d'une programmation riche et &eacute;clectique qui s'adresse &agrave; tous les publics. Certains films sont projet&eacute;s en avant-premi&egrave;re ; des rencontres avec des r&eacute;alisateurs ou autres intervenants sont r&eacute;guli&egrave;rement organis&eacute;es.<br><br>La salle de cin&eacute;ma peut accueillir 174 personnes.<br>Il est accessible aux personnes handicap&eacute;es (agr&eacute;ment pour 6 fauteuils roulants)</p>
+              </div>
             </div>
-            <div class="cinema-block">
-              <h3>Un cin&eacute;ma b&eacute;n&eacute;vole</h3>
-              <p>Le cin&eacute;ma, tout en profitant du r&eacute;seau Cin&eacute;fol dont il fait partie, est enti&egrave;rement g&eacute;r&eacute; par une &eacute;quipe de 20 b&eacute;n&eacute;voles. Ils font tout dans la bonne humeur, du caf&eacute; &agrave; la projection en passant par la caisse et la comptabilit&eacute; !</p>
+            <div id="cinema-benevole">
+              <div class="cinema-block">
+                <h3>Un cin&eacute;ma b&eacute;n&eacute;vole</h3>
+                <p>Le cin&eacute;ma, tout en profitant du r&eacute;seau Cin&eacute;fol dont il fait partie, est enti&egrave;rement g&eacute;r&eacute; par une &eacute;quipe de 20 b&eacute;n&eacute;voles. Ils font tout dans la bonne humeur, du caf&eacute; &agrave; la projection en passant par la caisse et la comptabilit&eacute; !</p>
+              </div>
             </div>
-            <div class="cinema-block">
-              <h3>Les Festivals R&eacute;gionaux</h3>
-              <p>Pour permettre &agrave; tous de d&eacute;couvrir &laquo; tous les cin&eacute;mas &raquo;, et afin de diversifier l'offre, Cin&eacute; Carbonne participe aussi &agrave; plusieurs festivals r&eacute;gionaux, tout au long de l'ann&eacute;e :<br><br>- Cinespa&ntilde;a, en octobre (films + tapas)<br>- Cin&eacute;ma d'Am&eacute;rique latine, en Mars<br>- Des images aux mots<br>- S&eacute;quences de courts m&eacute;trages, trois fois par an<br>- Festival Film, Recherche et D&eacute;veloppement Durable (FREDD).</p>
-            </div>
-            <div class="cinema-block">
-              <h3>Le Festival &laquo; Carbonne fait son Cin&eacute;ma &raquo;</h3>
-              <p>Cin&eacute; Carbonne organise chaque ann&eacute;e son festival &laquo; Carbonne fait son Cin&eacute;ma &raquo; en f&eacute;vrier-mars. L'occasion de d&eacute;couvrir de nombreux films en avant-premi&egrave;re et de rencontrer des invit&eacute;s.</p>
-            </div>
-            <div class="cinema-block">
-              <h3>Tarifs</h3>
-              <p>Plein : 7&euro;<br>R&eacute;duit : 5&euro; (jusqu'&agrave; 26 ans, &eacute;tudiants, demandeurs d'emploi, RSA)<br>Chaque semaine, une s&eacute;ance est propos&eacute;e au tarif unique de 4,50&euro;.<br>Adh&eacute;sion : La carte d'adh&eacute;sion coute 15 &euro;, inclut une place gratuite et vous donne acc&egrave;s au tarif r&eacute;duit &agrave; 5 &euro; pour un an sur tous les films.</p>
+            <div id="cinema-festivals">
+              <div class="cinema-block">
+                <h3>Les Festivals R&eacute;gionaux</h3>
+                <p>Pour permettre &agrave; tous de d&eacute;couvrir &laquo; tous les cin&eacute;mas &raquo;, et afin de diversifier l'offre, Cin&eacute; Carbonne participe aussi &agrave; plusieurs festivals r&eacute;gionaux, tout au long de l'ann&eacute;e :<br><br>- Cinespa&ntilde;a, en octobre (films + tapas)<br>- Cin&eacute;ma d'Am&eacute;rique latine, en Mars<br>- Des images aux mots<br>- S&eacute;quences de courts m&eacute;trages, trois fois par an<br>- Festival Film, Recherche et D&eacute;veloppement Durable (FREDD).</p>
+              </div>
+              <div class="cinema-block">
+                <h3>Le Festival &laquo; Carbonne fait son Cin&eacute;ma &raquo;</h3>
+                <p>Cin&eacute; Carbonne organise chaque ann&eacute;e son festival &laquo; Carbonne fait son Cin&eacute;ma &raquo; en f&eacute;vrier-mars. L'occasion de d&eacute;couvrir de nombreux films en avant-premi&egrave;re et de rencontrer des invit&eacute;s.</p>
+                <a class="cinema-festival-link" href="festival.html">Voir la page du festival</a>
+              </div>
             </div>
           </div>
         </section>
@@ -137,20 +157,22 @@
               <p><strong>Mardi</strong> : 21h<br><strong>Mercredi</strong> : 21h<br><strong>Jeudi</strong> : 21h<br><strong>Vendredi</strong> : 15h (1 semaine sur 2) et 21h<br><strong>Samedi</strong> : 15h, 18h et 21h<br><strong>Dimanche</strong> : 15h et 18h (17h en hiver)</p>
             </article>
             <article class="cinema-tile">
-              <img src="images/autres-seances.webp" alt="Autres s&eacute;ances">
-              <h4>Autres s&eacute;ances</h4>
+              <img src="images/autres-seances.webp" alt="S&eacute;ances sp&eacute;ciales">
+              <h4>S&eacute;ances sp&eacute;ciales</h4>
               <p><strong>- S&eacute;ances scolaires</strong> : s&eacute;ances &agrave; la demande apr&egrave;s inscription ; participation aux dispositifs &laquo; &Eacute;cole et cin&eacute;ma &raquo;, &laquo; &Eacute;cole au cin&eacute;ma &raquo;, &laquo; coll&egrave;ge au cin&eacute;ma &raquo;.<br><strong>- Vacances</strong> : 1 ou 2 s&eacute;ances suppl&eacute;mentaires en semaine vers l'apr&egrave;s-midi.<br><strong>- Quelques s&eacute;ances exceptionnelles</strong> li&eacute;es &agrave; des &eacute;v&eacute;nements particuliers.</p>
             </article>
             <article class="cinema-tile">
               <img src="images/programme.webp" alt="Programme du cin&eacute;ma">
               <h4>Programme</h4>
               <p>Vous trouverez le programme du cin&eacute;ma dans sa version papier au cin&eacute;ma, ainsi que dans des points de distribution &agrave; Carbonne et &agrave; l'entour, &agrave; la mairie, &agrave; la m&eacute;diath&egrave;que, dans certains commerces...<br>Il est aussi affich&eacute; dans la rue, devant la mairie.</p>
+              <p>Sinon, <a class="cinema-programme-link" href="index.html">le programme est ici</a>.</p>
             </article>
           </div>
         </div>
       </section>
     </main>
   </div>
+  <script src="js/cinema-tabs.js?v=20261206-01" defer></script>
 </body>
 
 </html>

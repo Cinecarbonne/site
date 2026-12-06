@@ -172,7 +172,7 @@
       pShortfilm.textContent = '';
       pShortfilm.style.display = 'none';
     }
-    pBackdropTop.removeAttribute('src');
+    setFeaturePhoto('');
     if (pTrailer) pTrailer.innerHTML = '';
   }
 
@@ -284,14 +284,74 @@
     return true;
   }
 
-  function backdropSrcset(u) {
-    if (!u) return "";
-    var w300 = u.replace('/w780/', '/w300/');
-    var w1280 = u.replace('/w780/', '/w1280/');
-    return w300 + ' 300w, ' + u + ' 780w, ' + w1280 + ' 1280w';
+  var programmePictureMedia = '(max-width: 640px) and (hover: none) and (pointer: coarse)';
+
+  function mobileImageSources(url, use) {
+    var poster = url.match(/^(https:\/\/fr\.web\.img\d+\.acsta\.net)\/c_310_420(\/(?:img|pictures|medias)\/[^?#]+)([?#].*)?$/i);
+    var photo = url.match(/^(https:\/\/fr\.web\.img\d+\.acsta\.net)(\/(?:img|pictures|medias)\/[^?#]+)([?#].*)?$/i);
+    var tmdb = url.match(/^(https:\/\/image\.tmdb\.org\/t\/p)\/(?:original|w780)(\/[^?#]+)$/i);
+    var sizes;
+    var source = use === 'poster' ? poster : photo;
+
+    if (source) {
+      switch (use) {
+        case 'poster': sizes = ['c_155_210', 'c_279_378']; break;
+        case 'thumb': sizes = ['r_256_256', 'r_480_480']; break;
+        case 'feature': sizes = ['r_640_640', 'r_960_960']; break;
+      }
+    } else if (tmdb) {
+      source = tmdb;
+      switch (use) {
+        case 'poster': sizes = ['w185', 'w342']; break;
+        case 'thumb': sizes = ['w300', 'w780']; break;
+        case 'feature': sizes = ['w780', 'w1280']; break;
+      }
+    }
+
+    if (!sizes) return '';
+    return sizes.map(function (size, index) {
+      return source[1] + '/' + size + source[2] + (source[3] || '') + ' ' + (index + 1) + 'x';
+    }).concat(url + ' 3x').join(', ');
   }
-  function backdropSizes() {
-    return '(max-width: 860px) 100vw, 480px';
+
+  function wrapProgrammeImage(image) {
+    var picture = document.createElement('picture');
+    picture.className = 'programme-picture';
+    var source = document.createElement('source');
+    source.media = programmePictureMedia;
+    if (image.parentNode) image.before(picture);
+    picture.append(source, image);
+    image.addEventListener('error', function (event) {
+      if (!source.hasAttribute('srcset') || !window.matchMedia(source.media).matches || image.currentSrc === image.src) return;
+      // Revenir au fichier existant si le CDN ne sert pas la taille demandée.
+      event.stopImmediatePropagation();
+      source.removeAttribute('srcset');
+    });
+    return picture;
+  }
+
+  function setProgrammeImage(image, url, use) {
+    var source = image.parentNode.firstElementChild;
+    var mobileSources = mobileImageSources(url, use);
+    if (mobileSources) source.srcset = mobileSources;
+    else source.removeAttribute('srcset');
+
+    if (url) image.src = url;
+    else image.removeAttribute('src');
+  }
+
+  wrapProgrammeImage(pBackdropTop);
+
+  function setFeaturePhoto(url) {
+    if (/^https:\/\/image\.tmdb\.org\/t\/p\/w780\//i.test(url)) {
+      pBackdropTop.sizes = '(max-width: 860px) 100vw, 480px';
+      pBackdropTop.srcset = url.replace('/w780/', '/w300/') + ' 300w, ' + url + ' 780w, ' +
+        url.replace('/w780/', '/w1280/') + ' 1280w';
+    } else {
+      pBackdropTop.removeAttribute('srcset');
+    }
+    setProgrammeImage(pBackdropTop, url, 'feature');
+    pBackdropTop.style.display = url ? 'block' : 'none';
   }
 
   function cleanChipText(value) {
@@ -590,12 +650,7 @@
     // image principale
     var backdrops = Array.isArray(s.backdrops) ? s.backdrops : [];
     var best = (backdrops[0] || s.affiche_url || '');
-    pBackdropTop.src = best;
-    pBackdropTop.style.display = best ? 'block' : 'none';
-    if (best) {
-      pBackdropTop.srcset = backdropSrcset(best);
-      pBackdropTop.sizes = backdropSizes();
-    }
+    setFeaturePhoto(best);
 
     // GALERIE — affichage adapté au nombre d’images
     if (thumbStrip) {
@@ -637,14 +692,13 @@
           btn.setAttribute('role', 'listitem');
           btn.setAttribute('aria-label', 'Image ' + (i + 1) + '/' + urls.length);
           var img = document.createElement('img');
-          img.src = String(u).replace('/w780/', '/w300/');
+          img.alt = '';
           img.loading = 'lazy';
           img.decoding = 'async';
-          btn.appendChild(img);
+          btn.appendChild(wrapProgrammeImage(img));
+          setProgrammeImage(img, String(u).replace('/w780/', '/w300/'), 'thumb');
           btn.addEventListener('click', function () {
-            pBackdropTop.src = u;
-            pBackdropTop.srcset = backdropSrcset(u);
-            pBackdropTop.sizes = backdropSizes();
+            setFeaturePhoto(u);
             var kids = thumbStrip.querySelectorAll('.thumb');
             kids.forEach(function (k, j) { k.setAttribute('aria-current', j === i ? 'true' : 'false'); });
           });
@@ -672,7 +726,7 @@
         if (!entry.isIntersecting) return;
         var poster = entry.target;
         observer.unobserve(poster);
-        poster.src = poster.dataset.src;
+        setProgrammeImage(poster, poster.dataset.src, 'poster');
         delete poster.dataset.src;
       });
     }, { root: rail, rootMargin: '0px 48px' })
@@ -694,6 +748,7 @@
     poster.className = 'poster';
     poster.alt = '';
     poster.decoding = 'async';
+    var picture = wrapProgrammeImage(poster);
     frame.classList.add('is-loading');
     poster.addEventListener('load', function () {
       frame.classList.remove('is-loading');
@@ -701,16 +756,16 @@
     }, { once: true });
     poster.addEventListener('error', function () {
       frame.classList.remove('is-loading');
-      poster.remove();
+      picture.remove();
     }, { once: true });
-    frame.appendChild(poster);
+    frame.appendChild(picture);
 
     if (posterObserver) {
       poster.dataset.src = s.affiche_url;
       posterObserver.observe(poster);
     } else {
       poster.loading = 'lazy';
-      poster.src = s.affiche_url;
+      setProgrammeImage(poster, s.affiche_url, 'poster');
     }
     return frame;
   }
@@ -755,14 +810,150 @@
     return -1;
   }
 
-  function scrollToFilmIndex(idx) {
+  function scrollToFilmIndex(idx, placeSecond) {
     var list = window._futursList || [];
     if (idx < 0 || idx >= list.length) return;
-    var colW = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--colW'), 10) || 220;
-    var gap = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--gap'), 10) || 12;
-    rail.scrollTo({ left: idx * (colW + gap), behavior: 'smooth' });
+    strip.querySelector('.programme-search-tail')?.remove();
+
+    var selected = strip.children[idx];
+    var first = strip.firstElementChild;
+    var previous = placeSecond && idx > 0 ? strip.children[idx - 1] : selected;
+    var left = previous.offsetLeft - first.offsetLeft;
+
+    if (placeSecond && idx > 0) {
+      var padding = getComputedStyle(rail);
+      var start = parseFloat(padding.paddingLeft);
+      var end = parseFloat(padding.paddingRight);
+      var visibleWidth = rail.clientWidth - start - end;
+      var step = selected.offsetLeft - previous.offsetLeft;
+      // Sur un écran étroit, décaler juste assez pour dégager le film de la flèche droite.
+      left += Math.min(step, Math.max(0, step + selected.offsetWidth - visibleWidth));
+
+      // Laisser assez d'espace après la dernière vignette si le résultat est en fin de carrousel.
+      if (left > rail.scrollWidth - rail.clientWidth) {
+        var last = strip.children[list.length - 1];
+        var contentEnd = start + last.offsetLeft - first.offsetLeft + last.offsetWidth;
+        var tail = document.createElement('span');
+        tail.className = 'programme-search-tail';
+        tail.setAttribute('aria-hidden', 'true');
+        tail.style.width = Math.ceil(rail.clientWidth + left - contentEnd) + 'px';
+        strip.appendChild(tail);
+      }
+    }
+
+    var motion = placeSecond && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    rail.scrollTo({ left: left, behavior: motion ? 'auto' : 'smooth' });
     openPanel(list[idx]);
   }
+
+  var programmeSearch = document.getElementById('programme-search');
+  var searchInput = document.getElementById('programme-search-query');
+  var searchStatus = document.getElementById('programme-search-status');
+  var searchResults = document.getElementById('programme-search-results');
+  var searchEntries = [];
+
+  function searchText(value) {
+    return String(value || '').toLowerCase().normalize('NFD')
+      .replace(/\p{M}/gu, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  }
+
+  function indexProgrammeSearch(list) {
+    searchEntries = list.map(function (session, index) {
+      var title = searchText(session.titre);
+      var originalTitle = searchText(session.titre_original);
+      var director = searchText(session.realisateur);
+      var date = formatDayParts(session.date);
+      var shortFilms = getCourtsMetrages(session).map(function (item) {
+        var parts = getCourtMetrageParts(item);
+        return [parts.titre, parts.genre, parts.credit, parts.texte].join(' ');
+      });
+      var extra = searchText([
+        session.acteurs_principaux, session.genres, session.synopsis, session.pays,
+        session.annee, session.duree_min, session.version, session.tarif, session.recompenses,
+        session.categorie, session.commentaire, session.age_min, shortFilms,
+        session.date, date.abbr, date.date, session.heure, (session.heure || '').replace(':', 'h')
+      ].join(' '));
+      var main = [title, originalTitle, director].join(' ');
+      return {
+        index: index,
+        session: session,
+        key: [title, director, session.annee || ''].join('|'),
+        titles: [title, originalTitle],
+        main: main,
+        text: main + ' ' + extra,
+        date: date
+      };
+    });
+    if (programmeSearch.open) renderProgrammeSearch();
+  }
+
+  function renderProgrammeSearch() {
+    var query = searchText(searchInput.value);
+    if (!query || !searchEntries.length) {
+      searchResults.replaceChildren();
+      searchStatus.textContent = searchEntries.length ? '' : programmeStatus.textContent;
+      return;
+    }
+
+    var words = query.split(' ');
+    var matches = new Map();
+    searchEntries.forEach(function (entry) {
+      if (!words.every(function (word) { return entry.text.includes(word); })) return;
+      var rank = 3;
+      if (entry.titles.includes(query)) rank = 0;
+      else if (entry.titles.some(function (title) { return title.startsWith(query); })) rank = 1;
+      else if (words.every(function (word) { return entry.main.includes(word); })) rank = 2;
+      var current = matches.get(entry.key);
+      if (!current || rank < current.rank) matches.set(entry.key, { entry: entry, rank: rank });
+    });
+
+    var results = Array.from(matches.values()).sort(function (a, b) {
+      return a.rank - b.rank || a.entry.index - b.entry.index;
+    });
+    var rows = document.createDocumentFragment();
+    results.forEach(function (result) {
+      var entry = result.entry;
+      var item = document.createElement('li');
+      var button = document.createElement('button');
+      button.type = 'button';
+      var title = document.createElement('strong');
+      title.textContent = entry.session.titre || 'Titre inconnu';
+      var detail = document.createElement('span');
+      var sessionTime = [entry.date.abbr, entry.date.date, entry.session.heure].join(' ');
+      detail.textContent = [entry.session.realisateur, sessionTime].filter(Boolean).join(' · ');
+      button.append(title, detail);
+      button.addEventListener('click', function () {
+        programmeSearch.close();
+        scrollToFilmIndex(entry.index, true);
+        pTitle.focus({ preventScroll: true });
+        pTitle.scrollIntoView({ block: 'nearest' });
+      });
+      item.appendChild(button);
+      rows.appendChild(item);
+    });
+    searchResults.replaceChildren(rows);
+    searchStatus.textContent = results.length
+      ? results.length + (results.length === 1 ? ' film trouvé' : ' films trouvés')
+      : 'Aucun film trouvé dans les séances à venir.';
+  }
+
+  document.getElementById('programme-search-toggle').addEventListener('click', function () {
+    searchInput.value = '';
+    renderProgrammeSearch();
+    programmeSearch.showModal();
+  });
+  searchInput.addEventListener('input', renderProgrammeSearch);
+  searchInput.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !event.isComposing) {
+      event.preventDefault();
+      programmeSearch.close();
+    }
+  });
+  document.getElementById('programme-search-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    searchResults.querySelector('button')?.click();
+  });
 
   var calState = { year: null, month: null };
 
@@ -896,6 +1087,7 @@
     });
     strip.replaceChildren(cards);
     programmeStatus.textContent = futurs.length ? '' : 'Aucune séance à venir.';
+    indexProgrammeSearch(futurs);
     requestFitCaps();
 
     if (futurs.length > 0) {
@@ -938,6 +1130,7 @@
         strip.replaceChildren();
         programmeStatus.textContent = 'Impossible de charger les séances.';
         programmeRetry.hidden = false;
+        if (programmeSearch.open) renderProgrammeSearch();
       }
     } finally {
       clearTimeout(timeout);
@@ -1302,6 +1495,7 @@
     });
     if (jumpStartBtn) {
       jumpStartBtn.addEventListener('click', function () {
+        strip.querySelector('.programme-search-tail')?.remove();
         rail.scrollTo({ left: 0, behavior: 'smooth' });
       });
     }

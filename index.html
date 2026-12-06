@@ -7,8 +7,13 @@
   <link rel="preload" href="images/cinecarbonne-1.png" as="image" fetchpriority="high">
   <link rel="preload" href="fonts/Keedy Bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/BarlowSemiCondensed-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/carousel.css?v=20261109-02">
+  <link rel="stylesheet" href="css/carousel.css?v=20261206-02">
+  <link rel="stylesheet" href="css/navigation.css?v=20261206-01">
   <style>
+    .programme-picture {
+      display: contents;
+    }
+
     @font-face {
       font-family: "KeedyBold";
       src: local("Keedy Bold"), url("./fonts/Keedy Bold.ttf") format("truetype");
@@ -44,7 +49,8 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/CC-32.png">
   <meta charset="utf-8" />
-  <title>Cin&eacute; Carbonne &mdash; Programme</title>
+  <title>Ciné Carbonne – Programme, films et horaires à Carbonne</title>
+  <meta name="description" content="Films à l’affiche, horaires des séances et programme PDF du cinéma associatif Ciné Carbonne, à Carbonne dans le Volvestre.">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
 </head>
@@ -60,19 +66,13 @@
           <span class="brand-link">Cin&eacute; Carbonne</span>
         </h1>
       </div>
-      <nav class="hero-nav" aria-label="Navigation principale">
-        <div class="hero-nav-row">
-          <a href="index.html" class="hero-link is-active">Programme</a>
-          <span class="hero-sep">&middot;</span>
-          <a href="evenement.html" class="hero-link">&Eacute;v&eacute;nements</a>
-          <span class="hero-sep">&middot;</span>
-          <a href="scolaires.html" class="hero-link">Scolaires</a>
-        </div>
-        <div class="hero-nav-row">
-          <a href="cinema.html" class="hero-link">Le cin&eacute;ma</a>
-          <span class="hero-sep">&middot;</span>
-          <a href="accessibilite.html" class="hero-link">Accessibilit&eacute;</a>
-        </div>
+      <nav class="hero-nav hero-nav--columns" aria-label="Navigation principale">
+        <a href="index.html" class="hero-link is-active" aria-current="page">Programme</a>
+        <a href="evenement.html" class="hero-link">&Eacute;v&eacute;nements</a>
+        <a href="festival.html" class="hero-link">Festival</a>
+        <a href="accessibilite.html" class="hero-link">Accessibilit&eacute;</a>
+        <a href="scolaires.html" class="hero-link">Scolaires</a>
+        <a href="cinema.html" class="hero-link">Le cin&eacute;ma</a>
       </nav>
     </div>
 <!-- NAVIGATION : 4 ONGLETS -->
@@ -133,6 +133,13 @@
               </div>
             </div>
             <button class="arrow right" id="rightBtn" aria-label="DÃ©filer vers la droite"><span></span></button>
+            <button type="button" class="programme-search-toggle" id="programme-search-toggle"
+              aria-label="Rechercher un film" aria-haspopup="dialog" aria-controls="programme-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                <path d="m15.4 15.4 4.5 4.5"></path>
+              </svg>
+            </button>
           </div>
         </div>
 
@@ -141,7 +148,7 @@
             <div class="panel-grid2">
               <div class="panel-left">
                 <div class="allChipsTop" id="p-chipsTop" aria-label="Ã‰tiquettes"></div>
-                <h2 class="panel-title" id="p-title">&nbsp;</h2>
+                <h2 class="panel-title" id="p-title" tabindex="-1">&nbsp;</h2>
                 <div class="infoLine" id="p-info"></div>
                 <div class="genresLine" id="p-genres"></div>
                 <div class="kv">
@@ -196,8 +203,23 @@
     </div>
   </div>
 
+  <dialog class="programme-search" id="programme-search" aria-labelledby="programme-search-title">
+    <div class="programme-search-header">
+      <h2 id="programme-search-title">Rechercher un film</h2>
+      <form method="dialog">
+        <button type="submit" class="programme-search-close" aria-label="Fermer la recherche">&times;</button>
+      </form>
+    </div>
+    <form id="programme-search-form" role="search" aria-label="Recherche dans le programme">
+      <label for="programme-search-query">Titre, réalisateur, acteur…</label>
+      <input type="search" id="programme-search-query" autocomplete="off" enterkeyhint="search" autofocus>
+    </form>
+    <p id="programme-search-status" role="status"></p>
+    <ul class="programme-search-results" id="programme-search-results" aria-label="Films trouvés"></ul>
+  </dialog>
+
   <script src="js/seances.js?v=20261108-01"></script>
-  <script src="js/carousel.js?v=20261123-01"></script>
+  <script src="js/carousel.js?v=20261206-02"></script>
 
 
 

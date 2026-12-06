@@ -1,0 +1,15 @@
+.hero .hero-nav--columns {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: end;
+  justify-items: start;
+  align-content: center;
+  gap: 10px clamp(10px, 1.7vw, 26px);
+}
+
+@media (max-width: 860px) {
+  .hero .hero-nav--columns {
+    justify-content: start;
+    column-gap: clamp(6px, 2.5vw, 16px);
+  }
+}

@@ -1,0 +1,146 @@
+body.cinema-page .cinema-container-overview {
+  max-width: none;
+  padding-inline: 0;
+}
+
+body.cinema-page .cinema-info {
+  padding: 18px 0 6px;
+}
+
+body.cinema-page .cinema-info-card {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px clamp(16px, 2.4vw, 30px);
+  align-items: start;
+}
+
+body.cinema-page .cinema-map {
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  max-height: 295px;
+}
+
+@media (min-width: 761px) {
+  body.cinema-page .cinema-info-card {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  }
+
+  body.cinema-page .cinema-map {
+    max-height: 430px;
+  }
+}
+
+body.cinema-page .cinema-contact {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+  align-content: start;
+  gap: 7px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: clamp(15px, 1.65vw, 18px);
+}
+
+body.cinema-page .cinema-contact h3 {
+  font-size: clamp(20px, 2vw, 26px);
+}
+
+body.cinema-page .cinema-contact .social-links {
+  justify-content: flex-start;
+  gap: 4px clamp(8px, 1vw, 14px);
+  font-size: clamp(13px, 1.4vw, 15px);
+}
+
+body.cinema-page .cinema-contact .social-link {
+  gap: 4px;
+  min-height: 26px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+body.cinema-page .cinema-contact .social-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.cinema-tarifs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding-top: 5px;
+}
+
+.cinema-tarifs h4 {
+  margin: 0;
+  color: var(--brand);
+  font: normal clamp(17px, 1.8vw, 21px) "FixelExtraBold", sans-serif;
+  text-transform: uppercase;
+}
+
+.cinema-tarifs p {
+  margin: 0;
+}
+
+.cinema-tarifs .cinema-prix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.cinema-tarifs .cinema-tarifs-conditions {
+  color: #554f4c;
+  font-size: 0.88em;
+}
+
+.cinema-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 4px;
+}
+
+.cinema-tabs a,
+.cinema-tabs a:visited {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  padding: 8px clamp(5px, 1.2vw, 12px);
+  background: #eeeceb;
+  color: #252221;
+  font: normal clamp(14px, 2vw, 22px) / 1.15 "FixelExtraBold", sans-serif;
+  text-align: center;
+  text-decoration: none;
+}
+
+.cinema-tabs a:hover {
+  background: #e4e0de;
+}
+
+.cinema-tabs a[aria-selected="true"] {
+  background: #892b2b;
+  color: #fff;
+}
+
+.cinema-tabs a:focus-visible,
+.cinema-festival-link:focus-visible {
+  outline: 2px solid #892b2b;
+  outline-offset: 3px;
+}
+
+.cinema-festival-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--brand);
+}
+
+body.cinema-page .cinema-programme .cinema-programme-link {
+  color: var(--brand);
+}
+
+@media (max-width: 640px) {
+  body.cinema-page .cinema-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
