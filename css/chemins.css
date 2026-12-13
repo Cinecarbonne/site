@@ -1,0 +1,346 @@
+/* Les chemins de nos vies — programme et rubrique Événements */
+.chemins-teaser,
+.chemins-teaser:visited,
+.chemins-event {
+  --chemins-gold: #ffce80;
+  --chemins-bg: #1b201d;
+  background: var(--chemins-bg);
+  color: #fffaf0;
+  border-radius: 15px;
+  overflow: hidden;
+  font-family: "InterTight", system-ui, sans-serif;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 18%);
+}
+
+.chemins-teaser {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0 12px;
+  padding: clamp(14px, 1.6vw, 19px) clamp(18px, 2.6vw, 32px);
+  text-decoration: none;
+}
+
+.chemins-panorama,
+.chemins-teaser::before {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 61%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 56%;
+}
+
+.chemins-teaser::before {
+  content: "";
+  z-index: 1;
+  background: linear-gradient(90deg, var(--chemins-bg), rgb(27 32 29 / 74%) 13%, transparent 40%);
+}
+
+.chemins-invitation,
+.chemins-arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.chemins-date {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 0;
+  font: 600 clamp(.91rem, 1.5vw, 1.05rem)/1.2 "BarlowSemiCondensedSemiBold", sans-serif;
+  color: var(--chemins-gold);
+  text-transform: uppercase;
+  letter-spacing: .055em;
+}
+
+.chemins-date span {
+  padding-right: .9em;
+  margin-right: .9em;
+  border-right: 1px solid currentColor;
+}
+
+.chemins-title {
+  display: block;
+  margin: .11em 0 .14em;
+  font: bold clamp(1.75rem, 3.95vw, 2.85rem)/1.1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.chemins-title i,
+.chemins-meeting b {
+  white-space: nowrap;
+}
+
+.chemins-meeting {
+  display: block;
+  font-size: clamp(.9rem, 1.55vw, 1.1rem);
+  line-height: 1.35;
+}
+
+.chemins-arrow {
+  width: 24px;
+  height: 24px;
+  padding: 9px;
+  border-radius: 50%;
+  background: rgb(26 30 25 / 75%);
+  border: 1px solid #fffaf0;
+  flex: none;
+}
+
+.chemins-teaser:hover .chemins-arrow,
+.chemins-teaser:focus-visible .chemins-arrow {
+  background: #fffaf0;
+  color: var(--chemins-bg);
+}
+
+.chemins-teaser:focus-visible {
+  outline: 3px solid var(--chemins-gold);
+  outline-offset: 3px;
+}
+
+.chemins-event {
+  margin-bottom: 24px;
+  scroll-margin-top: 16px;
+}
+
+.chemins-stills {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr 1.2fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 3px;
+  height: clamp(110px, 19vw, 222px);
+}
+
+.chemins-stills img {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chemins-stills > img:first-of-type {
+  object-position: 20% center;
+}
+
+.chemins-stills > img:last-child {
+  object-position: 46% center;
+}
+
+.chemins-birds {
+  grid-area: 1 / 2;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chemins-birds img {
+  position: absolute;
+  width: 119%;
+  height: 142%;
+  left: -18%;
+  top: -37%;
+  object-position: 88% center;
+}
+
+.event-jump-link[href="#les-chemins-de-nos-vies"] img {
+  object-position: 70% center;
+}
+
+.chemins-body {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+  padding: clamp(20px, 2.75vw, 32px);
+  font-size: clamp(1rem, 1.65vw, 1.14rem);
+  line-height: 1.5;
+}
+
+.chemins-body p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.chemins-body p + p {
+  margin-top: .55em;
+}
+
+.chemins-vers span {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.chemins-body h2 {
+  margin: .2em 0 .32em;
+}
+
+.chemins-guest {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-left: clamp(18px, 2.4vw, 28px);
+  border-left: 1px solid rgb(255 206 128 / 40%);
+}
+
+.chemins-guest img {
+  flex: none;
+  width: clamp(84px, 9.5vw, 112px);
+  height: clamp(104px, 12vw, 144px);
+  object-fit: cover;
+  object-position: 5% center;
+  border-radius: 9px;
+}
+
+.chemins-guest strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--chemins-gold);
+  font: bold clamp(1.05rem, 1.8vw, 1.35rem)/1.2 Georgia, "Times New Roman", serif;
+}
+
+@media (max-width: 950px) {
+  .chemins-body {
+    grid-template-columns: 1fr;
+  }
+
+  .chemins-guest {
+    border-left: none;
+    border-top: 1px solid rgb(255 206 128 / 40%);
+    padding: 16px 0 0;
+  }
+
+  .chemins-guest img {
+    width: 88px;
+    height: 84px;
+  }
+}
+
+@media (max-width: 760px) {
+  .chemins-panorama,
+  .chemins-teaser::before {
+    width: 52%;
+  }
+
+  .chemins-invitation {
+    max-width: 56%;
+  }
+
+  .chemins-meeting {
+    text-wrap: balance;
+  }
+
+  .chemins-date {
+    letter-spacing: .02em;
+    font-size: .86rem;
+  }
+
+  .chemins-date span {
+    padding-right: .55em;
+    margin-right: .55em;
+  }
+
+  .chemins-arrow {
+    width: 18px;
+    height: 18px;
+    padding: 6px;
+  }
+}
+
+@media (max-width: 600px) {
+  .chemins-teaser {
+    padding: 14px;
+  }
+
+  .chemins-invitation {
+    max-width: none;
+  }
+
+  .chemins-panorama,
+  .chemins-teaser::before {
+    width: 53%;
+  }
+
+  .chemins-teaser::before {
+    background: linear-gradient(90deg, var(--chemins-bg), rgb(27 32 29 / 78%) 25%, transparent 51%);
+  }
+
+  .chemins-panorama {
+    object-position: 43% 56%;
+  }
+
+  .chemins-teaser .chemins-date {
+    display: block;
+    font-size: clamp(.75rem, 3.5vw, .94rem);
+  }
+
+  .chemins-teaser .chemins-date span {
+    display: block;
+    border: 0;
+    margin-bottom: 2px;
+  }
+
+  .chemins-teaser .chemins-title {
+    font-size: clamp(1.65rem, 7.5vw, 2.1rem);
+    margin-block: 5px;
+  }
+
+  .chemins-teaser .chemins-title i {
+    display: block;
+  }
+
+  .chemins-meeting {
+    max-width: 57%;
+    font-size: .875rem;
+  }
+
+  .chemins-arrow {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+  }
+
+  .chemins-stills {
+    grid-template-columns: 1fr 1.35fr 1.3fr;
+    height: 26vw;
+    gap: 2px;
+  }
+
+  .chemins-birds img {
+    left: -8%;
+    object-position: 73% center;
+  }
+
+  .chemins-body {
+    padding: 18px 16px;
+  }
+
+  .chemins-body .chemins-title {
+    font-size: clamp(1.5rem, 7.7vw, 2.1rem);
+  }
+}
+
+@media (max-width: 360px) {
+  .chemins-teaser .chemins-title {
+    font-size: 7.5vw;
+  }
+
+  .chemins-body .chemins-date {
+    font-size: .75rem;
+  }
+
+  .chemins-guest {
+    gap: 12px;
+  }
+
+  .chemins-guest img {
+    width: 72px;
+  }
+
+  .chemins-guest strong {
+    font-size: 1rem;
+  }
+}
