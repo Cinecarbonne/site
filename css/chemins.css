@@ -106,15 +106,20 @@
   scroll-margin-top: 16px;
 }
 
-.chemins-stills {
+.chemins-stills,
+.chemins-portraits {
   display: grid;
-  grid-template-columns: 1fr 1.7fr 1.2fr;
   grid-template-rows: minmax(0, 1fr);
   gap: 3px;
   height: clamp(110px, 19vw, 222px);
 }
 
-.chemins-stills img {
+.chemins-stills {
+  grid-template-columns: 1fr 1.7fr 1.2fr;
+}
+
+.chemins-stills img,
+.chemins-portraits img {
   min-width: 0;
   min-height: 0;
   width: 100%;
@@ -144,6 +149,22 @@
   left: -18%;
   top: -37%;
   object-position: 88% center;
+}
+
+.chemins-portraits {
+  grid-template-columns: 1.15fr 1.4fr 1fr;
+}
+
+.chemins-famille {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chemins-famille img {
+  display: block;
+  object-position: 90% 29%;
+  transform: scale(1.68);
+  transform-origin: 90% 29%;
 }
 
 .event-jump-link[href="#les-chemins-de-nos-vies"] img {
@@ -307,6 +328,16 @@
     grid-template-columns: 1fr 1.35fr 1.3fr;
     height: 26vw;
     gap: 2px;
+  }
+
+  .chemins-portraits {
+    grid-template-columns: 1.3fr 1.35fr 1fr;
+    height: 24vw;
+    gap: 2px;
+  }
+
+  .chemins-famille img {
+    transform: scale(1.34);
   }
 
   .chemins-birds img {
