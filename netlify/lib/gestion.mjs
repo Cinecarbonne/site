@@ -1,0 +1,132 @@
+import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+import { promisify } from 'node:util';
+
+const derive = promisify(scrypt);
+const origine = 'https://cinecarbonne.fr';
+const cookie = '__Host-ccgestion';
+const duree = 4 * 60 * 60;
+const alea = () => randomBytes(32).toString('base64url');
+const empreinte = valeur => createHash('sha256').update(valeur).digest('hex');
+const deriveCle = (mot, sel) => derive(mot, sel, 32, { N: 131072, r: 8, p: 1, maxmem: 192 * 1024 * 1024 });
+const entetes = {
+  'Cache-Control': 'private, no-store',
+  'Netlify-CDN-Cache-Control': 'no-store',
+  'X-Robots-Tag': 'noindex, nofollow',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'no-referrer',
+  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: https:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+};
+function reponse(status, corps = null, type = 'text/plain', extra = {}) {
+  return new Response(corps, { status, headers: { ...entetes, 'Content-Type': type + '; charset=utf-8', ...extra } });
+}
+function sessionCookie(valeur, secondes) {
+  return reponse(204, null, 'text/plain', {
+    'Set-Cookie': cookie + '=' + valeur + '; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=' + secondes
+  });
+}
+
+// L'empreinte publiée lie une invitation aléatoire à une seule adresse.
+// Retirer cette empreinte désactive également le compte après activation.
+export const invitationPour = (email, code) => empreinte(email + '\n' + code);
+function autorise(invitations, compte) {
+  return compte && invitations.some(i => i.id === compte.invitation);
+}
+async function session(req, { store, invitations }) {
+  const valeur = (req.headers.get('cookie') || '').split(';').map(s => s.trim())
+    .find(s => s.startsWith(cookie + '='))?.slice(cookie.length + 1);
+  if (!/^[a-f0-9]{64}\.[\w-]{43}$/.test(valeur || '')) return null;
+  const [id, jeton] = valeur.split('.');
+  const cle = 'comptes/' + id;
+  const etat = await store().getWithMetadata(cle, { type: 'json' });
+  const compte = etat?.data;
+  if (!autorise(invitations, compte) || !compte.session || compte.session.fin <= Date.now() ||
+      compte.session.preuve !== empreinte(jeton)) return null;
+  return { compte, cle, etag: etat.etag };
+}
+
+// Un seul navigateur connecté à la fois par compte pour cet essai.
+// Aucun mot de passe, code d'invitation ou jeton de session en clair dans le stockage.
+export function acces(options) {
+  return async req => {
+    const url = new URL(req.url);
+    if (url.origin !== origine || url.pathname !== '/api/gestion' || req.headers.get('origin') !== origine) return reponse(403);
+    if (req.method !== 'POST') return reponse(405);
+    if (req.headers.get('content-type')?.split(';')[0] !== 'application/json') return reponse(415);
+    if (Number(req.headers.get('content-length')) > 4096) return reponse(413);
+    try {
+      const body = await req.text();
+      if (body.length > 4096) return reponse(413);
+      const donnees = JSON.parse(body);
+      const { action, mot, code } = donnees || {};
+      if (action === 'sortir') {
+        const s = await session(req, options);
+        if (s) await options.store().setJSON(s.cle, { ...s.compte, session: null }, { onlyIfMatch: s.etag });
+        return sessionCookie('', 0);
+      }
+      if (!['activer', 'entrer'].includes(action)) return reponse(400);
+      const email = typeof donnees.email === 'string' ? donnees.email.trim().toLowerCase() : '';
+      if (email.length > 254 || !/^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email) ||
+          typeof mot !== 'string' || mot.length > 256 || [...mot].length < 15) return reponse(400);
+      const id = empreinte(email);
+      const cle = 'comptes/' + id;
+      const db = options.store();
+      let compte, condition;
+      if (action === 'activer') {
+        if (typeof code !== 'string' || !/^[\w-]{43}$/.test(code)) return reponse(403);
+        const invitation = invitationPour(email, code);
+        if (!options.invitations.some(i => i.id === invitation && Date.parse(i.fin) > Date.now())) return reponse(403);
+        const sel = alea();
+        const secret = (await deriveCle(mot, sel)).toString('hex');
+        compte = { email, invitation, sel, secret, espace: alea() };
+        condition = { onlyIfNew: true };
+      } else {
+        const etat = await db.getWithMetadata(cle, { type: 'json' });
+        compte = etat?.data;
+        const essai = await deriveCle(mot, compte?.sel || alea());
+        if (!autorise(options.invitations, compte) || !timingSafeEqual(essai, Buffer.from(compte.secret, 'hex'))) return reponse(401);
+        condition = { onlyIfMatch: etat.etag };
+      }
+      const jeton = alea();
+      compte.session = { preuve: empreinte(jeton), fin: Date.now() + duree * 1000 };
+      const enregistrement = await db.setJSON(cle, compte, condition);
+      if (!enregistrement.modified) return reponse(409);
+      return sessionCookie(id + '.' + jeton, duree);
+    } catch (e) {
+      return reponse(e instanceof SyntaxError ? 400 : 503);
+    }
+  };
+}
+
+const communs = new Set(['gestion.css', 'connexion.css', 'connexion.js']);
+const prives = new Set(['edition.css', 'edition.js', 'local.js', 'gestion.js', 'session.js']);
+export function pages(options) {
+  return async req => {
+    const url = new URL(req.url);
+    if (url.origin !== origine || !/^\/gestion(?:\/|$)/.test(url.pathname)) return reponse(404);
+    if (!['GET', 'HEAD'].includes(req.method)) return reponse(405);
+    const nom = url.pathname.slice('/gestion/'.length).replace(/\/$/, '');
+    if (nom === 'index.html') return reponse(404);
+    const fichier = async (nom, compte) => {
+      const type = nom.endsWith('.html') ? 'text/html' : nom.endsWith('.js') ? 'text/javascript' : 'text/css';
+      let contenu = await options.lire(nom);
+      if (compte) {
+        contenu = contenu.replace('%%ESPACE%%', compte.espace)
+          .replace('%%DUREE%%', String(Math.max(0, compte.session.fin - Date.now())))
+          .replace('%%EMAIL%%', compte.email);
+      }
+      return reponse(200, req.method === 'HEAD' ? null : contenu, type);
+    };
+    try {
+      if (communs.has(nom)) return await fichier(nom);
+      if (nom === 'invitation') return await fichier('connexion.html');
+      if (nom && nom !== 'session' && !prives.has(nom)) return reponse(404);
+      const s = await session(req, options);
+      if (!nom) return s ? await fichier('index.html', s.compte) : await fichier('connexion.html');
+      if (!s) return reponse(401);
+      if (nom === 'session') return reponse(200, s.compte.espace);
+      return await fichier(nom);
+    } catch {
+      return reponse(503, 'Gestion indisponible. Réessaie dans quelques instants.');
+    }
+  };
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Connexion · Gestion de Ciné Carbonne</title>
+  <link rel="icon" href="/icons/CC-192.png">
+  <script defer src="/gestion/connexion.js"></script>
+  <link rel="stylesheet" href="/gestion/gestion.css">
+  <link rel="stylesheet" href="/gestion/connexion.css">
+</head>
+<body>
+  <main class="acces">
+    <div class="brand"><img src="/icons/CC-192.png" width="46" height="46" alt="">Ciné Carbonne</div>
+    <section>
+      <p class="rubrique">Gestion du programme</p>
+      <h1>Connexion</h1>
+      <p id="guide">Accès réservé aux bénévoles invités.</p>
+      <form method="post">
+        <label for="email">Adresse mail</label>
+        <input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" maxlength="254" required>
+        <label for="mot">Mot de passe</label>
+        <div class="saisie">
+          <input id="mot" type="password" autocomplete="current-password" maxlength="256" aria-describedby="conseil" required>
+          <button type="button" id="voir" aria-controls="mot" aria-pressed="false">Afficher</button>
+        </div>
+        <p id="conseil" hidden>15 caractères minimum. Tu peux choisir une phrase facile à retenir.</p>
+        <div id="confirmation" hidden>
+          <label for="bis">Confirmer le mot de passe</label>
+          <input id="bis" type="password" autocomplete="new-password" maxlength="256" disabled>
+        </div>
+        <p id="erreur" role="alert"></p>
+        <button class="button" type="submit" disabled>Se connecter</button>
+      </form>
+      <noscript>Active JavaScript pour te connecter.</noscript>
+      <p class="aide">Première connexion ? Ouvre ton invitation personnelle pour choisir ton mot de passe.</p>
+      <a href="/gestion/" hidden>J’ai déjà un compte</a>
+    </section>
+    <p class="essai"><strong>Essai privé</strong> · Aucune modification du site public</p>
+  </main>
+</body>
+</html>

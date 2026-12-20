@@ -1,3 +1,13 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+[functions."gestion"]
+  included_files = ["netlify/gestion-ui/*"]
+
+# Les modèles de la gestion ne sont servis que par la fonction.
+[[redirects]]
+  from = "/netlify/gestion-ui/*"
+  to = "/gestion/"
+  status = 302
+  force = true

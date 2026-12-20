@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Programme · Essai privé — Ciné Carbonne</title>
+  <link rel="icon" href="/icons/CC-192.png">
+  <link rel="stylesheet" href="/gestion/gestion.css">
+  <link rel="stylesheet" href="/gestion/edition.css">
+  <script defer src="/gestion/session.js"></script>
+  <script defer src="/js/seances.js"></script>
+  <script defer src="/gestion/local.js"></script>
+  <script defer src="/gestion/gestion.js"></script>
+  <script defer src="/gestion/edition.js"></script>
+</head>
+<body hidden data-espace="%%ESPACE%%" data-duree="%%DUREE%%">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 5v5h-5M4 19v-5h5M4.6 9a8 8 0 0 1 14.8 0M19.4 15a8 8 0 0 1-14.8 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 11-11a3.5 3.5 0 0 1 5 5L9 20l-6 1zM14 5l5 5"/></symbol>
+    <symbol id="i-bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m4 0-1 14H6L5 6m5 4v6m4-6v6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-empty" viewBox="0 0 24 24"><path d="m3 3 18 18M6 3h12a3 3 0 0 1 3 3v11M3 7v11a3 3 0 0 0 3 3h11M4 18l6-6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10a6 6 0 0 1 0 12"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></symbol>
+    <symbol id="i-date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h.3m3.7 0h.3m3.7 0h.3M8 17.5h.3m3.7 0h.3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8Z"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m6 21 9-10 6 6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header>
+    <div class="bar">
+      <div class="brand"><img src="/icons/CC-192.png" width="43" height="43" alt=""><span>Ciné Carbonne</span></div>
+      <span class="space">Essai privé</span>
+      <div class="switch" aria-label="Mode d’affichage" role="group">
+        <button id="read" aria-pressed="true"><svg aria-hidden="true"><use href="#i-eye"/></svg>Lecture</button>
+        <button id="edit" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-edit"/></svg>Édition</button>
+      </div>
+      <span id="source" role="status">Lecture en cours…</span>
+      <button id="refresh" class="button" aria-label="Actualiser le programme" title="Relire le programme sur cinecarbonne.fr">
+        <svg aria-hidden="true"><use href="#i-refresh"/></svg><span>Actualiser</span>
+      </button>
+      <details id="compte">
+        <summary class="button" aria-label="Mon compte et déconnexion">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
+          <span>Mon compte</span>
+        </summary>
+        <div>
+          <strong>%%EMAIL%%</strong>
+          <p>Essai privé · Tes brouillons restent sur ce navigateur. Rien n’est publié.</p>
+          <button type="button" class="button" id="sortir">Se déconnecter</button>
+          <p id="sortie-erreur" role="alert" hidden>Déconnexion impossible. Vérifie ta connexion et réessaie.</p>
+        </div>
+      </details>
+    </div>
+  </header>
+  <div id="warning" role="alert" hidden></div>
+  <div id="storage-error" role="alert" hidden></div>
+  <main>
+    <section id="programme" aria-labelledby="heading">
+      <div class="heading">
+        <h1 id="heading">Programme</h1>
+        <button id="add" class="button primary" disabled aria-label="Ajouter une séance"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>Ajouter une séance</span></button>
+      </div>
+      <div class="tools">
+        <label class="search">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" id="query" placeholder="Rechercher un film, une personne…" aria-label="Rechercher un film, un réalisateur ou un acteur">
+        </label>
+      </div>
+      <div class="quick">
+        <label class="calendar">
+          <svg aria-hidden="true"><use href="#i-date"/></svg>
+          <select id="day" aria-label="Jour de projection"><option value="">Tous les jours</option></select>
+        </label>
+        <div class="languages" role="group" aria-label="Version">
+          <button id="vo" aria-pressed="false" title="Version originale">VO</button>
+          <button id="vf" aria-pressed="false" title="Version française">VF</button>
+        </div>
+        <label class="child"><input id="young" type="checkbox">Jeune public</label>
+      </div>
+      <div class="totals">
+        <span id="count" aria-live="polite"></span>
+        <button id="clear" title="Effacer la recherche et les filtres" hidden>Réinitialiser</button>
+        <button id="drafts" aria-pressed="false" hidden></button>
+        <button id="trash" aria-label="Corbeille" title="Séances retirées" hidden><svg aria-hidden="true"><use href="#i-bin"/></svg><span></span></button>
+      </div>
+      <div id="list" aria-label="Liste des séances" tabindex="0">
+        <p class="empty">Lecture du programme de Ciné Carbonne…</p>
+      </div>
+    </section>
+    <section id="preview" aria-label="Détail de la séance">
+      <button id="return"><svg aria-hidden="true"><use href="#i-back"/></svg>Retour au programme</button>
+      <article id="detail" tabindex="0" aria-label="Fiche du film"></article>
+      <button id="resume" class="button primary" hidden><svg aria-hidden="true"><use href="#i-edit"/></svg>Modifier la fiche</button>
+    </section>
+    <aside id="editor" aria-label="Modifier la séance" hidden>
+      <div class="editor-top">
+        <button id="close-editor" aria-label="Revenir à la fiche"><svg aria-hidden="true"><use href="#i-back"/></svg>Voir la fiche</button>
+        <div class="editor-heading"><h2>Édition</h2><span id="state" role="status"></span></div>
+        <nav id="sections" aria-label="Éléments à modifier"></nav>
+      </div>
+      <div id="fields"></div>
+      <div class="editor-bottom">
+        <div id="problem" role="alert" hidden></div>
+        <div class="save-actions">
+          <button class="round danger" id="remove" aria-label="Supprimer une séance ou un film" title="Supprimer une séance ou un film"><svg aria-hidden="true"><use href="#i-bin"/></svg></button>
+          <button id="cancel" hidden>Annuler les modifications</button>
+        </div>
+        <p id="autosave">Essai privé · Enregistré uniquement sur ce navigateur</p>
+      </div>
+    </aside>
+  </main>
+  <dialog id="review" aria-labelledby="review-title">
+    <div class="dialog-heading">
+      <h2 id="review-title">Vérifier le brouillon</h2>
+      <button class="round" aria-label="Fermer la vérification"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="review-body">
+      <article id="proof" aria-label="Aperçu de la séance" tabindex="0"></article>
+      <section class="checks" aria-labelledby="review-status">
+        <h3 id="review-status" aria-live="polite"></h3>
+        <ul id="checklist"></ul>
+        <div id="scope" hidden>
+          <label><input id="extend" type="checkbox"><span id="scope-label"></span></label>
+          <p id="scope-detail"></p>
+        </div>
+        <p id="review-alert" role="alert" hidden></p>
+      </section>
+    </div>
+    <div class="review-footer">
+      <p>Validation locale uniquement. Rien ne sera publié.</p>
+      <button id="continue" class="button">Continuer à modifier</button>
+      <button id="validate" class="button primary" disabled><svg aria-hidden="true"><use href="#i-check"/></svg>Valider le brouillon</button>
+    </div>
+  </dialog>
+  <dialog id="creation" aria-labelledby="new-title">
+    <div class="dialog-heading">
+      <h2 id="new-title">Ajouter une séance</h2>
+      <button class="round" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <form id="new-form">
+      <label>Jour de projection<input id="new-date" type="date" required></label>
+      <label>Heure de projection<input id="new-time" type="time" required></label>
+      <p id="new-error" role="alert"></p>
+      <button class="button primary" type="submit">Créer le brouillon</button>
+    </form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="question">
+    <div class="dialog-heading">
+      <h2 id="question"></h2>
+      <button class="round" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="options"></div>
+  </dialog>
+  <dialog id="gallery" aria-labelledby="caption">
+    <div class="dialog-heading">
+      <h2 id="caption"></h2>
+      <button class="round" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="frame"></div>
+    <div class="controls">
+      <button class="round" id="prev" aria-label="Photo précédente"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+      <span id="position" aria-live="polite"></span>
+      <button class="round" id="next" aria-label="Photo suivante"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>

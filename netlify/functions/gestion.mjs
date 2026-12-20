@@ -1,0 +1,12 @@
+import { getStore } from '@netlify/blobs';
+import { readFile } from 'node:fs/promises';
+import { pages } from '../lib/gestion.mjs';
+import { invitations } from '../lib/gestion-invitations.mjs';
+
+export const config = { path: ['/gestion', '/gestion/*'] };
+
+export default pages({
+  invitations,
+  store: () => getStore({ name: 'gestion-essai', region: 'eu-central-1', consistency: 'strong' }),
+  lire: nom => readFile('netlify/gestion-ui/' + nom, 'utf8')
+});
