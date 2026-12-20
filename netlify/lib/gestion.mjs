@@ -1,5 +1,6 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
+import { partager } from './partage.mjs';
 
 const derive = promisify(scrypt);
 const origine = 'https://cinecarbonne.fr';
@@ -98,13 +99,25 @@ export function acces(options) {
 }
 
 const communs = new Set(['gestion.css', 'connexion.css', 'connexion.js']);
-const prives = new Set(['edition.css', 'edition.js', 'local.js', 'gestion.js', 'session.js']);
+const prives = new Set(['edition.css', 'edition.js', 'local.js', 'gestion.js', 'session.js', 'partage.js']);
 export function pages(options) {
   return async req => {
     const url = new URL(req.url);
     if (url.origin !== origine || !/^\/gestion(?:\/|$)/.test(url.pathname)) return reponse(404);
-    if (!['GET', 'HEAD'].includes(req.method)) return reponse(405);
     const nom = url.pathname.slice('/gestion/'.length).replace(/\/$/, '');
+    if (nom === 'partages' || nom === 'image' || nom.startsWith('image/')) {
+      if (!['GET', 'POST'].includes(req.method)) return reponse(405);
+      if (req.method === 'POST' && req.headers.get('origin') !== origine) return reponse(403);
+      try {
+        const s = await session(req, options);
+        if (!s) return reponse(401);
+        if ((nom === 'partages' || req.method === 'POST') && req.headers.get('x-espace') !== s.compte.espace) return reponse(403);
+        return await partager(req, nom, options, s.compte.espace, reponse);
+      } catch {
+        return reponse(503);
+      }
+    }
+    if (!['GET', 'HEAD'].includes(req.method)) return reponse(405);
     if (nom === 'index.html') return reponse(404);
     const fichier = async (nom, compte) => {
       const type = nom.endsWith('.html') ? 'text/html' : nom.endsWith('.js') ? 'text/javascript' : 'text/css';

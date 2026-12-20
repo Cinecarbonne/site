@@ -11,6 +11,7 @@
   <script defer src="/gestion/session.js"></script>
   <script defer src="/js/seances.js"></script>
   <script defer src="/gestion/local.js"></script>
+  <script defer src="/gestion/partage.js"></script>
   <script defer src="/gestion/gestion.js"></script>
   <script defer src="/gestion/edition.js"></script>
 </head>
@@ -42,7 +43,7 @@
         <button id="edit" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-edit"/></svg>Édition</button>
       </div>
       <span id="source" role="status">Lecture en cours…</span>
-      <button id="refresh" class="button" aria-label="Actualiser le programme" title="Relire le programme sur cinecarbonne.fr">
+      <button id="refresh" class="button" aria-label="Actualiser le programme" title="Relire le programme et les séances partagées par l’équipe">
         <svg aria-hidden="true"><use href="#i-refresh"/></svg><span>Actualiser</span>
       </button>
       <details id="compte">
@@ -52,7 +53,7 @@
         </summary>
         <div>
           <strong>%%EMAIL%%</strong>
-          <p>Essai privé · Tes brouillons restent sur ce navigateur. Rien n’est publié.</p>
+          <p>Tes brouillons restent ici. Les séances validées sont partagées avec l’équipe. Le site public reste inchangé.</p>
           <button type="button" class="button" id="sortir">Se déconnecter</button>
           <p id="sortie-erreur" role="alert" hidden>Déconnexion impossible. Vérifie ta connexion et réessaie.</p>
         </div>
@@ -131,12 +132,16 @@
           <p id="scope-detail"></p>
         </div>
         <p id="review-alert" role="alert" hidden></p>
+        <div id="concurrent" hidden>
+          <p>Cette séance a été modifiée par l’équipe depuis le début de ton brouillon. Une validation remplacera toute la fiche partagée.</p>
+          <label><input id="replace-team" type="checkbox"> Je veux remplacer cette version par mon brouillon.</label>
+        </div>
       </section>
     </div>
     <div class="review-footer">
-      <p>Validation locale uniquement. Rien ne sera publié.</p>
+      <p id="share-info" role="status">Visible par l’équipe uniquement. Le site public reste inchangé.</p>
       <button id="continue" class="button">Continuer à modifier</button>
-      <button id="validate" class="button primary" disabled><svg aria-hidden="true"><use href="#i-check"/></svg>Valider le brouillon</button>
+      <button id="validate" class="button primary" disabled><svg aria-hidden="true"><use href="#i-check"/></svg>Valider et partager</button>
     </div>
   </dialog>
   <dialog id="creation" aria-labelledby="new-title">

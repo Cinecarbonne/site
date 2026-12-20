@@ -30,7 +30,7 @@ function dateFR(date, courte = false) {
 }
 function film(s) {
   // Garder le lien avec les autres séances pendant la correction du titre ou du lien.
-  s = dossiers.get(s._id)?.original || s;
+  s = dossiers.get(s._id)?.original || partages.get(s._id)?.original || s;
   if (!texte(s.titre)) return s._id;
   if (s.allocine_url) return texte(s.allocine_url).split(/[?#]/)[0];
   if (s.tmdb_id) return 'tmdb-' + s.tmdb_id;
@@ -108,7 +108,7 @@ function ligne(s) {
   b.dataset.date = s.date;
   b.setAttribute('aria-current', String(s === selection));
   const d = dossier(s);
-  const etat = d.brouillon ? 'Brouillon' : d.valide ? 'Validée ici' : '';
+  const etat = etatFiche(d);
   b.setAttribute('aria-label', [dateFR(s.date), heure(s), s.version, s.titre, etat].filter(Boolean).join(' · '));
   const quand = element('span', 'when');
   quand.append(element('strong', '', heure(s)));
@@ -119,6 +119,7 @@ function ligne(s) {
   if (details.length) info.append(element('span', '', details.join('  ·  ')));
   if (d.valide && !d.brouillon) info.append(element('small', 'saved', etat));
   if (sourceModifiee(s)) info.append(element('small', 'draft', 'Site modifié'));
+  if (conflitEquipe(s._id)) info.append(element('small', 'draft', 'Équipe · nouvelle version'));
   let vignette = image(urlPublique(s.affiche_url), 'mini', '', true);
   if (!s.affiche_url) {
     vignette = element('span', 'mini missing');
@@ -133,7 +134,7 @@ function ligne(s) {
   verifier.setAttribute('aria-haspopup', 'dialog');
   verifier.setAttribute('aria-label', ['Vérifier le brouillon', s.titre, dateFR(s.date), heure(s)].filter(Boolean).join(' · '));
   verifier.append(icone('next'));
-  bas.append(element('small', 'draft', s.titre ? 'Brouillon' : 'À compléter'), verifier);
+  bas.append(element('small', 'draft', s.titre ? etat : 'À compléter'), verifier);
   carte.append(b, bas);
   return carte;
 }
@@ -403,11 +404,15 @@ window.onpopstate = () => {
 if (location.hash === '#fiche') history.replaceState(null, '', location.pathname);
 
 async function actualiser() {
+  equipeLue = false;
   $('refresh').disabled = true;
   $('source').textContent = 'Lecture en cours…';
   $('source').className = '';
   try {
-    const reponse = await fetch('/data/programme.json', { cache: 'no-store', credentials: 'omit' });
+    const [reponse, equipe] = await Promise.all([
+      fetch('/data/programme.json', { cache: 'no-store', credentials: 'omit' }),
+      requeteEquipe('partages').then(r => r.json()).catch(() => null)
+    ]);
     if (!reponse.ok) throw new Error('Lecture impossible');
     const donnees = await reponse.json();
     if (!Array.isArray(donnees) || donnees.some(s => !CineSeances.valid(s) || typeof s.titre !== 'string' || !s.titre.trim())) {
@@ -415,9 +420,11 @@ async function actualiser() {
     }
     site = new Map(donnees.map(s => [cle(s), s]));
     derniereLecture = new Date().toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' });
-    $('source').textContent = 'Lu sur le site à ' + derniereLecture;
+    if (equipe) appliquerEquipe(equipe);
+    $('source').textContent = (equipeLue ? 'Équipe à jour à ' : 'Site lu à ') + derniereLecture;
     $('source').className = 'online';
-    $('warning').hidden = true;
+    $('warning').hidden = equipeLue;
+    if (!equipeLue) $('warning').textContent = 'Partage indisponible. Tes brouillons restent ici. Clique sur Actualiser avant de valider.';
   } catch {
     $('source').textContent = 'Lecture impossible';
     $('warning').textContent = 'Programme en ligne indisponible. ' + (derniereLecture ?

@@ -7,6 +7,11 @@ let dossiers = new Map();
 let site = new Map();
 let disponible = false;
 const localURL = new Map();
+const fichiersLocaux = new Map();
+function memoriserImage(cle, fichier) {
+  fichiersLocaux.set(cle, fichier);
+  localURL.set(cle, URL.createObjectURL(fichier));
+}
 let baseImages;
 
 function panneLocale(message) {
@@ -23,7 +28,11 @@ window.addEventListener('storage', e => {
   if (e.key === stockage || e.key === null) conflitOnglet();
 });
 
-// Chaque validation, suppression ou restauration est un changement indivisible.
+// Les anciennes validations locales ne sont jamais envoyées sans une nouvelle confirmation.
+function reprendreAncienneFiche(d) {
+  if (!d.valide || d.brouillon || d.revision || d.retire) return d;
+  return { ...d, brouillon: d.valide, valide: null, ancien: true };
+}
 function enregistrer(changements) {
   if (!disponible) return false;
   try {
@@ -33,7 +42,7 @@ function enregistrer(changements) {
     }
     const suivant = new Map(dossiers);
     for (const [id, fiche] of changements) {
-      if (fiche) suivant.set(id, fiche);
+      if (fiche) suivant.set(id, reprendreAncienneFiche(fiche));
       else suivant.delete(id);
     }
     const valeur = JSON.stringify([...suivant]);
@@ -47,13 +56,14 @@ function enregistrer(changements) {
   }
 }
 function dossier(s) {
-  return dossiers.get(s._id) || { original: site.get(s._id) || null };
+  return dossiers.get(s._id) || partages.get(s._id) || { original: site.get(s._id) || null };
 }
 function contenu(d) {
   return d.brouillon || d.valide || d.original;
 }
 function programmeLocal() {
   const lignes = new Map(site);
+  for (const [id, d] of partages) lignes.set(id, d.valide);
   for (const [id, d] of dossiers) {
     if (d.retire) lignes.delete(id);
     else lignes.set(id, contenu(d));
@@ -61,15 +71,15 @@ function programmeLocal() {
   return window.CineSeances.upcoming([...lignes].map(([id, s]) => ({ ...s, _id: id })));
 }
 function sourceModifiee(s) {
-  const d = dossiers.get(s._id);
+  const d = dossiers.get(s._id) || partages.get(s._id);
   return d?.original && site.size && JSON.stringify(d.original) !== JSON.stringify(site.get(s._id));
 }
 
-// Les photos restent des fichiers locaux. Le texte des fiches ne contient que leurs références.
+// Les originaux restent locaux. Le partage envoie seulement une copie des images validées.
 async function chargerLocal() {
   try {
     versionLue = localStorage.getItem(stockage);
-    dossiers = new Map(JSON.parse(versionLue || '[]'));
+    dossiers = new Map(JSON.parse(versionLue || '[]').map(([id,d]) => [id,reprendreAncienneFiche(d)]));
     baseImages = await new Promise((resolve, reject) => {
       const ouverture = indexedDB.open(stockage + '.photos', 1);
       ouverture.onupgradeneeded = () => ouverture.result.createObjectStore('images');
@@ -83,7 +93,7 @@ async function chargerLocal() {
       for (const cle of utilisees) {
         const image = table.get(cle);
         image.onsuccess = () => {
-          if (image.result) localURL.set(cle, URL.createObjectURL(image.result));
+          if (image.result) memoriserImage(cle, image.result);
         };
       }
       tx.oncomplete = resolve;
@@ -109,6 +119,6 @@ async function importer(fichiers) {
     tx.oncomplete = resolve;
     tx.onabort = () => reject(new Error('Espace insuffisant pour importer les photos.'));
   });
-  ids.forEach((id, i) => localURL.set(id, URL.createObjectURL(fichiers[i])));
+  ids.forEach((id, i) => memoriserImage(id, fichiers[i]));
   return ids;
 }

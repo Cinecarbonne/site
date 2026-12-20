@@ -88,6 +88,7 @@ function panneau() {
   zone.replaceChildren();
   if (sourceModifiee(selection)) zone.append(element('p','caution','La séance du site a changé ou a disparu. Vérifie ta copie avant de la valider.'));
   const d = dossier(selection);
+  if (conflitEquipe(selection._id)) zone.append(element('p','caution','Une nouvelle version a été partagée. Annule tes modifications pour la retrouver ou vérifie ton brouillon avant de le partager.'));
   if (rubrique === 'seance') champsSeance();
   if (rubrique === 'film') ficheFilm();
   if (rubrique === 'synopsis') champ('synopsis', 'Synopsis', 'textarea', 15);
@@ -109,17 +110,18 @@ function panneau() {
 function etatEdition() {
   if (!selection || !edition) return;
   const d = dossier(selection);
-  $('state').textContent = d.brouillon ? 'Brouillon' : d.valide ? 'Validée ici' : 'Sur le site';
+  $('state').textContent = etatFiche(d);
   $('state').className = d.brouillon ? 'draft' : d.valide ? 'saved' : '';
-  $('autosave').textContent = d.brouillon ? 'Brouillon enregistré ici · Rien n’est publié' : 'Essai privé · Enregistrement sur ce navigateur';
-  $('cancel').hidden = !d.brouillon || !(d.original || d.valide);
+  $('autosave').textContent = d.brouillon ? 'Brouillon personnel enregistré sur ce navigateur' :
+    d.revision ? 'Partagée avec l’équipe · Site public inchangé' : 'Essai privé · Les brouillons restent personnels';
+  $('cancel').hidden = !d.brouillon || !(d.original || d.valide || partages.has(selection._id));
   $('problem').hidden = true;
 }
 function modifier(patch) {
   const { _id, ...valeurs } = selection;
   const d = dossier(selection);
   const brouillon = { ...valeurs, ...patch };
-  if (!enregistrer([[_id, { ...d, brouillon }]])) return;
+  if (!enregistrer([[_id, { ...d, ancien:false, brouillon }]])) return;
   recomposer(_id, true);
   if (patch.date || patch.heure) montrerLigne();
 }
@@ -425,6 +427,12 @@ function relire(id) {
   const brouillon = dossiers.get(id)?.brouillon;
   if (!s || !brouillon || !disponible) return;
   const fenetre = $('review');
+  let envoi = false;
+  $('share-info').textContent = messagePartage;
+  $('share-info').classList.remove('echec');
+  $('replace-team').checked = false;
+  $('replace-team').onchange = bilan;
+  fenetre.oncancel = e => { if (envoi) e.preventDefault(); };
   const meme = selection?._id === id && edition;
   const sectionInitiale = meme ? rubrique : 'seance';
   const champInitial = meme ? cible : '';
@@ -441,6 +449,7 @@ function relire(id) {
     $('detail').querySelector('.picked')?.scrollIntoView({ block: 'nearest' });
   }
   function bilan() {
+    if (envoi) return;
     // Une actualisation ou le passage à minuit peut avoir changé la liste depuis l'ouverture.
     if (!disponible || !programme.includes(s) || dossiers.get(id)?.brouillon !== brouillon) {
       $('validate').disabled = true;
@@ -481,14 +490,16 @@ function relire(id) {
       $('scope-detail').textContent = (autres.length === 1 ? 'Autre séance · ' : 'Autres séances · ') + autres.map(x => dateFR(x.date,true) + ' à ' + heure(x)).join(', ') +
         '. Chaque séance garde son horaire, sa version et son tarif.';
     }
-    $('review-alert').hidden = !sourceModifiee(s);
-    $('review-alert').textContent = 'La séance du site a changé ou a disparu. Vérifie que cette copie est à jour.';
+    $('concurrent').hidden = !conflitEquipe(id);
+    $('review-alert').hidden = equipeLue && !sourceModifiee(s);
+    $('review-alert').textContent = equipeLue ? 'La séance du site a changé ou a disparu. Vérifie que cette copie est à jour.' :
+      'Ferme cette fenêtre et clique sur Actualiser pour récupérer les dernières validations de l’équipe.';
     $('continue').onclick = () => {
       const correction = erreurs.find(c => c.section);
       if (correction) reprendre(correction.section, correction.champ);
       else reprendre(sectionInitiale, champInitial);
     };
-    $('validate').disabled = erreurs.length > 0 || !!attente;
+    $('validate').disabled = erreurs.length > 0 || !!attente || !equipeLue || (conflitEquipe(id) && !$('replace-team').checked);
     return $('validate').disabled ? null : lot;
   }
 
@@ -502,11 +513,36 @@ function relire(id) {
   }
   $('extend').checked = false;
   $('extend').onchange = bilan;
-  $('validate').onclick = () => {
+  $('validate').onclick = async () => {
     const lot = bilan();
     if (!lot) return;
+    const bloquer = actif => {
+      envoi = actif;
+      fenetre.querySelector('.review-body').inert = actif;
+      for (const b of [$('validate'),$('continue'),fenetre.querySelector('.round')]) b.disabled = actif;
+    };
+    bloquer(true);
+    $('share-info').classList.remove('echec');
+    try {
+      await partagerLot(lot);
+    } catch (e) {
+      bloquer(false);
+      bilan();
+      $('share-info').textContent = e.message;
+      $('share-info').classList.add('echec');
+      return;
+    }
+    bloquer(false);
     fenetre.close();
-    terminer(lot, id);
+    const nettoye = enregistrer(lot.map(([cle]) => [cle,null]));
+    recomposer(id);
+    montrerLigne();
+    if (etroit.matches) document.body.classList.remove('panel-open');
+    $('source').textContent = lot.length > 1 ? 'Séances partagées' : 'Partagée avec l’équipe';
+    if (!nettoye) {
+      $('warning').textContent = 'Partage effectué. Un brouillon est resté sur ce navigateur. Recharge la page pour le vérifier.';
+      $('warning').hidden = false;
+    }
     $('list').querySelector('.session[aria-current=true]')?.focus({ preventScroll: true });
   };
   bilan();
@@ -523,6 +559,18 @@ function terminer(lot, id) {
 function abandonner(siteSeulement) {
   const s = selection;
   const d = dossier(s);
+  if (siteSeulement && partages.has(s._id)) {
+    const original = site.get(s._id);
+    if (!original) return probleme('Séance introuvable sur le site.');
+    question('Reprendre la fiche du site ?', 'La fiche du site servira de brouillon personnel. L’équipe garde sa version jusqu’à ta prochaine validation.',
+      [['Créer le brouillon', () => terminer([[s._id, { ...d, brouillon:original }]],s._id)]]);
+    return;
+  }
+  if (partages.has(s._id) && d.brouillon) {
+    question('Annuler les modifications ?', 'Tu retrouveras la version partagée par l’équipe lors de ta dernière actualisation.',
+      [['Reprendre la version partagée', () => terminer([[s._id,null]],s._id)]]);
+    return;
+  }
   const retirer = siteSeulement || !d.valide;
   question(siteSeulement ? 'Reprendre la fiche du site ?' : 'Annuler les modifications ?',
     retirer ? 'Les changements locaux de cette séance seront retirés.' : 'Tu retrouveras la dernière version validée ici.',
@@ -545,8 +593,8 @@ $('remove').onclick = () => {
   };
   const choix = [['Retirer cette séance', () => retirer([s]), 'outline']];
   if (tout.length > 1) choix.push(['Retirer le film et ses ' + tout.length + ' séances', () => retirer(tout)]);
-  question('Supprimer du programme local ?', (s.titre || 'Brouillon') + ' · ' + dateFR(s.date) + ' à ' + heure(s) +
-    '. Tu pourras restaurer chaque séance dans la corbeille.', choix);
+  question('Retirer de ta copie personnelle ?', (s.titre || 'Brouillon') + ' · ' + dateFR(s.date) + ' à ' + heure(s) +
+    '. L’équipe garde cette séance. Tu pourras la restaurer dans ta corbeille.', choix);
 };
 $('trash').onclick = () => {
   const choix = corbeille().map(([id,d]) => {
@@ -556,7 +604,7 @@ $('trash').onclick = () => {
       if (autre) {
         question('Créneau occupé', 'La séance sera restaurée en brouillon pour que tu puisses corriger son horaire.',
           [['Restaurer en brouillon', () => terminer([[id,{ ...d, retire:false, brouillon:s }]],id)]]);
-      } else terminer([[id, d.brouillon || d.valide ? { ...d, retire:false } : null]],id);
+      } else terminer([[id, d.brouillon || (d.valide && !d.revision) ? { ...d, retire:false } : null]],id);
     }, 'outline'];
   });
   question('Corbeille', 'Séances retirées de cette copie locale', choix);
