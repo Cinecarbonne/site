@@ -535,6 +535,9 @@
 
   function buildTrailerHtml(url, title) {
     if (!url) return '';
+    // Le titre du programme peut contenir des guillemets, y compris dans le titre d'une iframe.
+    title = String(title || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;').replace(/>/g, '&gt;');
     var yt = _matchYouTubeId(url);
     if (yt) {
       var ySrc = 'https://www.youtube.com/embed/' + yt + '?autoplay=0&rel=0';

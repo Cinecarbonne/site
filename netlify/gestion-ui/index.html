@@ -4,15 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Programme · Essai privé — Ciné Carbonne</title>
+  <title>Programme · Gestion — Ciné Carbonne</title>
   <link rel="icon" href="/icons/CC-192.png">
   <link rel="stylesheet" href="/gestion/gestion.css">
   <link rel="stylesheet" href="/gestion/edition.css">
+  <link rel="stylesheet" href="/gestion/publication.css">
   <script defer src="/gestion/session.js"></script>
   <script defer src="/js/seances.js"></script>
   <script defer src="/gestion/local.js"></script>
   <script defer src="/gestion/partage.js"></script>
   <script defer src="/gestion/gestion.js"></script>
+  <script defer src="/gestion/publication.js"></script>
   <script defer src="/gestion/edition.js"></script>
 </head>
 <body hidden data-espace="%%ESPACE%%" data-duree="%%DUREE%%">
@@ -37,7 +39,7 @@
   <header>
     <div class="bar">
       <div class="brand"><img src="/icons/CC-192.png" width="43" height="43" alt=""><span>Ciné Carbonne</span></div>
-      <span class="space">Essai privé</span>
+      <span class="space">Gestion</span>
       <div class="switch" aria-label="Mode d’affichage" role="group">
         <button id="read" aria-pressed="true"><svg aria-hidden="true"><use href="#i-eye"/></svg>Lecture</button>
         <button id="edit" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-edit"/></svg>Édition</button>
@@ -46,6 +48,10 @@
       <button id="refresh" class="button" aria-label="Actualiser le programme" title="Relire le programme et les séances partagées par l’équipe">
         <svg aria-hidden="true"><use href="#i-refresh"/></svg><span>Actualiser</span>
       </button>
+      <button id="ouvrir-publication" class="button" hidden aria-haspopup="dialog" aria-label="Publication sur le site">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+        <span>Publication</span><strong id="nb-publication" hidden></strong>
+      </button>
       <details id="compte">
         <summary class="button" aria-label="Mon compte et déconnexion">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
@@ -53,7 +59,7 @@
         </summary>
         <div>
           <strong>%%EMAIL%%</strong>
-          <p>Tes brouillons restent ici. Les séances validées sont partagées avec l’équipe. Le site public reste inchangé.</p>
+          <p>Tes brouillons restent ici. Les séances validées sont partagées avec l’équipe. La mise en ligne se fait séparément.</p>
           <button type="button" class="button" id="sortir">Se déconnecter</button>
           <p id="sortie-erreur" role="alert" hidden>Déconnexion impossible. Vérifie ta connexion et réessaie.</p>
         </div>
@@ -113,10 +119,26 @@
           <button class="round danger" id="remove" aria-label="Supprimer une séance ou un film" title="Supprimer une séance ou un film"><svg aria-hidden="true"><use href="#i-bin"/></svg></button>
           <button id="cancel" hidden>Annuler les modifications</button>
         </div>
-        <p id="autosave">Essai privé · Enregistré uniquement sur ce navigateur</p>
+        <p id="autosave">Brouillons enregistrés uniquement sur ce navigateur</p>
       </div>
     </aside>
   </main>
+  <dialog id="publication" aria-labelledby="titre-publication">
+    <div class="dialog-heading">
+      <h2 id="titre-publication">Publication sur le site</h2>
+      <button class="round" aria-label="Fermer la publication"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="pub-corps">
+      <div id="pub-choix" role="group" aria-label="Action sur le site"></div>
+      <p id="pub-info"></p>
+      <div id="pub-lignes"></div>
+    </div>
+    <p id="pub-etat" role="status" hidden></p>
+    <div class="pub-pied">
+      <button class="button" id="pub-retour">Fermer</button>
+      <button class="button primary" id="pub-suite">Vérifier la sélection</button>
+    </div>
+  </dialog>
   <dialog id="review" aria-labelledby="review-title">
     <div class="dialog-heading">
       <h2 id="review-title">Vérifier le brouillon</h2>

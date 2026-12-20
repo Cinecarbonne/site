@@ -56,7 +56,7 @@ function enregistrer(changements) {
   }
 }
 function dossier(s) {
-  return dossiers.get(s._id) || partages.get(s._id) || { original: site.get(s._id) || null };
+  return dossiers.get(s._id) || partages.get(s._id) || { id:s._id, original: site.get(s._id) || null };
 }
 function contenu(d) {
   return d.brouillon || d.valide || d.original;

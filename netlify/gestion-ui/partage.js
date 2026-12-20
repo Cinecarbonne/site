@@ -6,6 +6,9 @@ const messagePartage = 'Visible par l’équipe uniquement. Le site public reste
 
 function etatFiche(d) {
   if (d.brouillon) return d.ancien ? 'À partager' : 'Brouillon';
+  const c = enLigne.get(d.id);
+  if (c?.retire) return 'Retirée du site';
+  if (c && c.revision === d.revision) return 'Publiée';
   return d.revision ? 'Partagée' : 'Sur le site';
 }
 function conflitEquipe(id) {
@@ -15,6 +18,7 @@ function conflitEquipe(id) {
 function appliquerEquipe(lignes) {
   partages = new Map(lignes.map(d => [d.id,d]));
   equipeLue = true;
+  compterPublications();
 }
 async function requeteEquipe(nom, body) {
   const headers = { 'X-Espace':document.body.dataset.espace };

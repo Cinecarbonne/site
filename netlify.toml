@@ -5,6 +5,9 @@
 [functions."gestion"]
   included_files = ["netlify/gestion-ui/*", "data/programme.json"]
 
+[functions."programme-public"]
+  included_files = ["data/programme.json"]
+
 # Les modèles de la gestion ne sont servis que par la fonction.
 [[redirects]]
   from = "/netlify/gestion-ui/*"

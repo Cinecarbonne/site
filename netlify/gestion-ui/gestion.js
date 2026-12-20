@@ -117,7 +117,7 @@ function ligne(s) {
   info.append(element('strong', '', titreFilm(s) || 'Brouillon'));
   const details = [s.realisateur, duree(s.duree_min).replaceAll(' ', '\u00a0')].filter(Boolean);
   if (details.length) info.append(element('span', '', details.join('  ·  ')));
-  if (d.valide && !d.brouillon) info.append(element('small', 'saved', etat));
+  if ((d.valide || etat === 'Retirée du site') && !d.brouillon) info.append(element('small', etat === 'Retirée du site' ? 'draft' : 'saved', etat));
   if (sourceModifiee(s)) info.append(element('small', 'draft', 'Site modifié'));
   if (conflitEquipe(s._id)) info.append(element('small', 'draft', 'Équipe · nouvelle version'));
   let vignette = image(urlPublique(s.affiche_url), 'mini', '', true);
@@ -405,23 +405,24 @@ if (location.hash === '#fiche') history.replaceState(null, '', location.pathname
 
 async function actualiser() {
   equipeLue = false;
+  $('ouvrir-publication').disabled = true;
   $('refresh').disabled = true;
   $('source').textContent = 'Lecture en cours…';
   $('source').className = '';
   try {
-    const [reponse, equipe] = await Promise.all([
-      fetch('/data/programme.json', { cache: 'no-store', credentials: 'omit' }),
+    const [etat, equipe] = await Promise.all([
+      requeteEquipe('publication').then(r => r.json()),
       requeteEquipe('partages').then(r => r.json()).catch(() => null)
     ]);
-    if (!reponse.ok) throw new Error('Lecture impossible');
-    const donnees = await reponse.json();
+    const donnees = etat.source;
     if (!Array.isArray(donnees) || donnees.some(s => !CineSeances.valid(s) || typeof s.titre !== 'string' || !s.titre.trim())) {
       throw new Error('Programme invalide');
     }
     site = new Map(donnees.map(s => [cle(s), s]));
+    actualiserDiffusion(etat);
     derniereLecture = new Date().toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' });
     if (equipe) appliquerEquipe(equipe);
-    $('source').textContent = (equipeLue ? 'Équipe à jour à ' : 'Site lu à ') + derniereLecture;
+    $('source').textContent = (equipeLue ? 'Équipe à jour à ' : 'Programme lu à ') + derniereLecture;
     $('source').className = 'online';
     $('warning').hidden = equipeLue;
     if (!equipeLue) $('warning').textContent = 'Partage indisponible. Tes brouillons restent ici. Clique sur Actualiser avant de valider.';
@@ -432,6 +433,7 @@ async function actualiser() {
     $('warning').hidden = false;
   } finally {
     $('refresh').disabled = false;
+    $('ouvrir-publication').disabled = !equipeLue;
   }
   $('edit').disabled = $('add').disabled = !disponible;
   recomposer(selection?._id);

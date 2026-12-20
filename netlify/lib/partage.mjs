@@ -3,7 +3,7 @@ import calendrier from '../../js/seances.js';
 
 // Un seul document pour appliquer en une fois une correction à plusieurs séances.
 // Les images sont séparées et ne deviennent lisibles qu'après validation du lot.
-const cle = 'equipe/validations-v1';
+export const cleEquipe = 'equipe/validations-v1';
 const limiteImage = 2500000;
 const formeId = '[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}';
 const identifiantImage = new RegExp('^image/(' + formeId + ')$');
@@ -33,7 +33,7 @@ function image(v, ids) {
   ids.add(id);
   return true;
 }
-function valide(s, ids) {
+export function valide(s, ids) {
   if (!s || typeof s !== 'object' || Array.isArray(s)) return false;
   for (const [k,v] of Object.entries(s)) {
     if (k === 'backdrops' || k === 'courts_metrages') continue;
@@ -48,7 +48,7 @@ function valide(s, ids) {
     s.courts_metrages.every(c => c && typeof c === 'object' &&
       Object.entries(c).every(([k,v]) => champsCourt.has(k) && typeof v === 'string') && (c.texte?.trim() || c.titre?.trim()));
 }
-function occupe(futur, id) {
+export function occupe(futur, id) {
   const debut = s => Date.parse(s.date + 'T' + s.heure + ':00Z') / 60000;
   const fin = s => debut(s) + Math.max(1, Number(s.duree_min) || 0);
   const s = futur.get(id);
@@ -74,7 +74,7 @@ export async function partager(req, nom, options, espace, reponse) {
   if (nom === 'image' && req.method === 'POST') return ajouterImage(req,db,espace,reponse);
   const imageId = identifiantImage.exec(nom)?.[1];
   if (nom !== 'partages' && !(imageId && req.method === 'GET')) return reponse(404);
-  const avant = await db.getWithMetadata(cle,{type:'json'});
+  const avant = await db.getWithMetadata(cleEquipe,{type:'json'});
   const { seances = [], photos = [] } = avant?.data || {};
   if (imageId) {
     if (!photos.includes(imageId)) return reponse(404);
@@ -105,7 +105,7 @@ export async function partager(req, nom, options, espace, reponse) {
     if ((!source.has(id) && !nouvelle.test(id)) || (courante?.revision || null) !== revision) return reponse(409);
     modifiees.add(id);
     futur.set(id,fiche);
-    corrections.set(id,{ id, revision:randomUUID(), valide:fiche, original:courante?.original || source.get(id) || null });
+    corrections.set(id,{ id, revision:randomUUID(), valide:fiche, original:source.get(id) || null });
   }
   for (const id of modifiees) if (occupe(futur,id)) return reponse(409,'horaire');
   const publicsEquipe = new Set(photos);
@@ -117,7 +117,7 @@ export async function partager(req, nom, options, espace, reponse) {
   }
   const suivant = {seances:[...corrections.values()], photos:[...publicsEquipe]};
   if (Buffer.byteLength(JSON.stringify(suivant)) > 3000000) return reponse(413);
-  const resultat = await db.setJSON(cle, suivant, avant ? {onlyIfMatch:avant.etag} : {onlyIfNew:true});
+  const resultat = await db.setJSON(cleEquipe, suivant, avant ? {onlyIfMatch:avant.etag} : {onlyIfNew:true});
   if (!resultat.modified) return reponse(409);
   return reponse(200,JSON.stringify(suivant.seances),'application/json');
 }

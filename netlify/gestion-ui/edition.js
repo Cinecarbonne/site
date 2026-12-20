@@ -101,7 +101,7 @@ function panneau() {
   }
   if (rubrique === 'courts') avantProgramme();
   if (d.original && d.valide && !d.brouillon) {
-    zone.append(bouton('reset-site', 'Reprendre la version du site', () => abandonner(true)));
+    zone.append(bouton('reset-site', 'Reprendre la version automatique', () => abandonner(true)));
   }
   zone.scrollTop = 0;
   etatEdition();
@@ -113,7 +113,7 @@ function etatEdition() {
   $('state').textContent = etatFiche(d);
   $('state').className = d.brouillon ? 'draft' : d.valide ? 'saved' : '';
   $('autosave').textContent = d.brouillon ? 'Brouillon personnel enregistré sur ce navigateur' :
-    d.revision ? 'Partagée avec l’équipe · Site public inchangé' : 'Essai privé · Les brouillons restent personnels';
+    d.revision ? etatFiche(d) === 'Publiée' ? 'Cette version est en ligne' : 'Les modifications restent privées jusqu’à la publication' : 'Les brouillons restent personnels';
   $('cancel').hidden = !d.brouillon || !(d.original || d.valide || partages.has(selection._id));
   $('problem').hidden = true;
 }
@@ -562,7 +562,7 @@ function abandonner(siteSeulement) {
   if (siteSeulement && partages.has(s._id)) {
     const original = site.get(s._id);
     if (!original) return probleme('Séance introuvable sur le site.');
-    question('Reprendre la fiche du site ?', 'La fiche du site servira de brouillon personnel. L’équipe garde sa version jusqu’à ta prochaine validation.',
+    question('Reprendre la fiche automatique ?', 'La fiche initiale servira de brouillon personnel. L’équipe garde sa version jusqu’à ta prochaine validation.',
       [['Créer le brouillon', () => terminer([[s._id, { ...d, brouillon:original }]],s._id)]]);
     return;
   }

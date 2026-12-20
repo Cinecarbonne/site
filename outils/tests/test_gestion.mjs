@@ -13,6 +13,7 @@ export function environnement(programme = []) {
   }));
   const invitations = comptes.map(c => ({ id: invitationPour(c.email, c.code), fin: new Date(Date.now()+3600000).toISOString() }));
   const db = {
+    async get(cle) { return structuredClone(valeurs.get(cle)?.data ?? null); },
     async getMetadata(cle) {
       const {metadata,etag} = valeurs.get(cle) || {};
       return metadata ? {metadata,etag} : null;
@@ -30,7 +31,7 @@ export function environnement(programme = []) {
       return { modified:true };
     }
   };
-  const options = { store: () => db, invitations, programme:async () => programme,
+  const options = { store: () => db, diffusion:() => db, invitations, programme:async () => programme,
     lire: nom => readFile(new URL('../../netlify/gestion-ui/' + nom, import.meta.url), 'utf8') };
   const entree = acces(options);
   const page = pages(options);
@@ -38,7 +39,7 @@ export function environnement(programme = []) {
     method:'POST', headers: {origin, cookie, 'content-type':'application/json'}, body:JSON.stringify(body)
   }));
   const get = (chemin = '', cookie = '') => page(new Request(origine + '/gestion/' + chemin, {headers:{cookie}}));
-  return {comptes, invitations, valeurs, post, get, page, entree};
+  return {comptes, invitations, valeurs, post, get, page, entree, options};
 }
 
 test('partage privé, vérification des images et de la révision, lot indivisible et accès séparés', async () => {
