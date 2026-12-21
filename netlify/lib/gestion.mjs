@@ -2,6 +2,8 @@ import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { partager } from './partage.mjs';
 import { publication } from './publication.mjs';
+import { administration, administrateur, autorise, invitationPour, normaliserEmail } from './administration.mjs';
+export { invitationPour };
 
 const derive = promisify(scrypt);
 const origine = 'https://cinecarbonne.fr';
@@ -27,12 +29,6 @@ function sessionCookie(valeur, secondes) {
   });
 }
 
-// L'empreinte publiée lie une invitation aléatoire à une seule adresse.
-// Retirer cette empreinte désactive également le compte après activation.
-export const invitationPour = (email, code) => empreinte(email + '\n' + code);
-function autorise(invitations, compte) {
-  return compte && invitations.some(i => i.id === compte.invitation);
-}
 async function session(req, { store, invitations }) {
   const valeur = (req.headers.get('cookie') || '').split(';').map(s => s.trim())
     .find(s => s.startsWith(cookie + '='))?.slice(cookie.length + 1);
@@ -66,9 +62,8 @@ export function acces(options) {
         return sessionCookie('', 0);
       }
       if (!['activer', 'entrer'].includes(action)) return reponse(400);
-      const email = typeof donnees.email === 'string' ? donnees.email.trim().toLowerCase() : '';
-      if (email.length > 254 || !/^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email) ||
-          typeof mot !== 'string' || mot.length > 256 || [...mot].length < 15) return reponse(400);
+      const email = normaliserEmail(donnees.email);
+      if (!email || typeof mot !== 'string' || mot.length > 256 || [...mot].length < 15) return reponse(400);
       const id = empreinte(email);
       const cle = 'comptes/' + id;
       const db = options.store();
@@ -76,11 +71,21 @@ export function acces(options) {
       if (action === 'activer') {
         if (typeof code !== 'string' || !/^[\w-]{43}$/.test(code)) return reponse(403);
         const invitation = invitationPour(email, code);
-        if (!options.invitations.some(i => i.id === invitation && Date.parse(i.fin) > Date.now())) return reponse(403);
+        const etat = await db.getWithMetadata(cle, { type:'json' });
+        const invitationGeree = etat?.data?.statut === 'invite';
+        if (etat) {
+          if (etat.data.invitation !== invitation) return reponse(403);
+          if (!invitationGeree) return reponse(409);
+          if (!(Date.parse(etat.data.fin) > Date.now())) return reponse(403);
+          if (!etat.etag) return reponse(503);
+        } else if (!options.invitations.some(i => i.id === invitation && Date.parse(i.fin) > Date.now())) {
+          return reponse(403);
+        }
         const sel = alea();
         const secret = (await deriveCle(mot, sel)).toString('hex');
         compte = { email, invitation, sel, secret, espace: alea() };
-        condition = { onlyIfNew: true };
+        if (invitationGeree) compte.statut = 'actif';
+        condition = etat ? { onlyIfMatch:etat.etag } : { onlyIfNew:true };
       } else {
         const etat = await db.getWithMetadata(cle, { type: 'json' });
         compte = etat?.data;
@@ -106,13 +111,14 @@ export function pages(options) {
     const url = new URL(req.url);
     if (url.origin !== origine || !/^\/gestion(?:\/|$)/.test(url.pathname)) return reponse(404);
     const nom = url.pathname.slice('/gestion/'.length).replace(/\/$/, '');
-    if (nom === 'publication' || nom === 'partages' || nom === 'image' || nom.startsWith('image/')) {
+    if (nom === 'administration' || nom === 'publication' || nom === 'partages' || nom === 'image' || nom.startsWith('image/')) {
       if (!['GET', 'POST'].includes(req.method)) return reponse(405);
       if (req.method === 'POST' && req.headers.get('origin') !== origine) return reponse(403);
       try {
         const s = await session(req, options);
         if (!s) return reponse(401);
-        if ((nom === 'publication' || nom === 'partages' || req.method === 'POST') && req.headers.get('x-espace') !== s.compte.espace) return reponse(403);
+        if ((nom === 'administration' || nom === 'publication' || nom === 'partages' || req.method === 'POST') && req.headers.get('x-espace') !== s.compte.espace) return reponse(403);
+        if (nom === 'administration') return await administration(req,options,s,reponse);
         if (nom === 'publication') {
           // Chaque invitation active donne le droit de publier et de revenir au dernier état.
           return await publication(req,options,autorise(options.invitations,s.compte),reponse);
@@ -128,6 +134,8 @@ export function pages(options) {
       const type = nom.endsWith('.html') ? 'text/html' : nom.endsWith('.js') ? 'text/javascript' : 'text/css';
       let contenu = await options.lire(nom);
       if (compte) {
+        const admin = administrateur(options.invitations,compte);
+        contenu = contenu.replace(/<!--ADMIN-->([\s\S]*?)<!--FIN-ADMIN-->/g, admin ? '$1' : '');
         contenu = contenu.replace('%%ESPACE%%', compte.espace)
           .replace('%%DUREE%%', String(Math.max(0, compte.session.fin - Date.now())))
           .replace('%%EMAIL%%', compte.email);
@@ -137,10 +145,12 @@ export function pages(options) {
     try {
       if (communs.has(nom)) return await fichier(nom);
       if (nom === 'invitation') return await fichier('connexion.html');
-      if (nom && nom !== 'session' && !prives.has(nom)) return reponse(404);
+      const reserve = nom === 'administration.js' || nom === 'administration.css';
+      if (nom && nom !== 'session' && !prives.has(nom) && !reserve) return reponse(404);
       const s = await session(req, options);
       if (!nom) return s ? await fichier('index.html', s.compte) : await fichier('connexion.html');
       if (!s) return reponse(401);
+      if (reserve && !administrateur(options.invitations,s.compte)) return reponse(403);
       if (nom === 'session') return reponse(200, s.compte.espace);
       return await fichier(nom);
     } catch {

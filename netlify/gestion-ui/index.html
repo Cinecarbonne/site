@@ -16,6 +16,10 @@
   <script defer src="/gestion/gestion.js"></script>
   <script defer src="/gestion/publication.js"></script>
   <script defer src="/gestion/edition.js"></script>
+  <!--ADMIN-->
+  <link rel="stylesheet" href="/gestion/administration.css">
+  <script defer src="/gestion/administration.js"></script>
+  <!--FIN-ADMIN-->
 </head>
 <body hidden data-espace="%%ESPACE%%" data-duree="%%DUREE%%">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -60,6 +64,12 @@
         <div>
           <strong>%%EMAIL%%</strong>
           <p>Tes brouillons restent ici. Les séances validées sont partagées avec l’équipe. La mise en ligne se fait séparément.</p>
+          <!--ADMIN-->
+          <button type="button" class="button" id="ouvrir-admin" aria-haspopup="dialog">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 5a3.5 3.5 0 0 1 0 7m2 2c2 1 4 3 4 6"/></svg>
+            Administration des bénévoles
+          </button>
+          <!--FIN-ADMIN-->
           <button type="button" class="button" id="sortir">Se déconnecter</button>
           <p id="sortie-erreur" role="alert" hidden>Déconnexion impossible. Vérifie ta connexion et réessaie.</p>
         </div>
@@ -123,6 +133,54 @@
       </div>
     </aside>
   </main>
+  <!--ADMIN-->
+  <dialog id="administration" aria-labelledby="admin-titre">
+    <div class="dialog-heading">
+      <h2 id="admin-titre">Administration des bénévoles</h2>
+      <button class="round" aria-label="Fermer l’administration"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="admin-corps">
+      <div id="admin-accueil">
+        <form id="admin-inviter" autocomplete="off">
+          <label for="admin-email">Inviter un bénévole</label>
+          <p>Chaque bénévole peut modifier et publier le programme. Toi seul peux gérer les accès.</p>
+          <div class="admin-ligne">
+            <input id="admin-email" type="email" placeholder="Adresse mail du bénévole" aria-label="Adresse mail du bénévole" maxlength="254" required autocomplete="off" autocapitalize="none" spellcheck="false">
+            <button type="submit" class="button primary"><svg aria-hidden="true"><use href="#i-link"/></svg>Créer le lien</button>
+          </div>
+          <small>Lien personnel à usage unique, valable 7 jours. Aucun mail automatique.</small>
+        </form>
+        <section id="admin-resultat" hidden>
+          <h3>Lien prêt à envoyer</h3>
+          <p>Envoie ce lien en privé à <strong id="admin-destinataire"></strong>.</p>
+          <p id="admin-limite"></p>
+          <div class="admin-ligne">
+            <button id="admin-copier" class="button primary"><svg aria-hidden="true"><use href="#i-link"/></svg>Copier le lien</button>
+            <button id="admin-termine" class="button">Terminé</button>
+          </div>
+          <input id="admin-manuel" readonly hidden aria-label="Lien personnel à copier" autocomplete="off">
+          <p id="admin-copie" role="status"></p>
+          <small>Copie le lien avant de fermer. Pour en obtenir un autre, clique sur « Renouveler ».</small>
+        </section>
+        <div class="admin-entete">
+          <h3>Accès et invitations</h3>
+          <button id="admin-actualiser"><svg aria-hidden="true"><use href="#i-refresh"/></svg>Actualiser</button>
+        </div>
+        <ul id="admin-liste" aria-label="Bénévoles et invitations"></ul>
+      </div>
+      <section id="admin-confirmation" hidden>
+        <h3 id="admin-question"></h3>
+        <strong id="admin-cible"></strong>
+        <p id="admin-consequence"></p>
+        <div class="admin-ligne">
+          <button id="admin-annuler" class="button">Retour</button>
+          <button id="admin-confirmer" class="button primary"></button>
+        </div>
+      </section>
+      <p id="admin-info" role="status" hidden></p>
+    </div>
+  </dialog>
+  <!--FIN-ADMIN-->
   <dialog id="publication" aria-labelledby="titre-publication">
     <div class="dialog-heading">
       <h2 id="titre-publication">Publication sur le site</h2>

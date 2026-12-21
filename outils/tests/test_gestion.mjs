@@ -13,6 +13,9 @@ export function environnement(programme = []) {
   }));
   const invitations = comptes.map(c => ({ id: invitationPour(c.email, c.code), fin: new Date(Date.now()+3600000).toISOString() }));
   const db = {
+    async list({prefix}) {
+      return { blobs:[...valeurs.keys()].filter(key=>key.startsWith(prefix)).map(key=>({key})) };
+    },
     async get(cle) { return structuredClone(valeurs.get(cle)?.data ?? null); },
     async getMetadata(cle) {
       const {metadata,etag} = valeurs.get(cle) || {};

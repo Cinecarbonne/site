@@ -1,0 +1,46 @@
+#ouvrir-admin { margin-top: 16px; width: 100%; background: var(--paper); border-color: #e8d5b5; padding: 0 8px; }
+#ouvrir-admin:hover { background: #f5dfb6; }
+#compte #sortir { margin-top: 8px; }
+#administration { padding: 0; width: min(94vw, 680px); max-height: 90dvh; overflow-wrap: anywhere; }
+#administration[open] { display: flex; flex-direction: column; }
+#administration .dialog-heading { padding: 14px 20px 14px 26px; border-bottom: 1px solid var(--line); }
+#admin-titre { font: 800 1.4rem/1.2 var(--title); }
+#admin-corps { padding: 22px 26px; overflow-y: auto; overscroll-behavior: contain; }
+#admin-corps h3, #admin-inviter label { font: 800 1.1rem/1.3 var(--title); }
+#admin-corps p { font-size: .96rem; color: var(--muted); margin-top: 5px; }
+#admin-corps small { display: block; margin-top: 10px; font-size: .88rem; color: var(--muted); }
+#admin-inviter, #admin-resultat { background: #fdf2df; border-radius: 14px; padding: 18px; }
+.admin-ligne, .admin-entete, #admin-liste li, .admin-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.admin-ligne { margin-top: 14px; }
+#admin-corps input { min-width: 0; flex: 1 1 220px; background: white; border: 1px solid #d5c6b6; border-radius: 9px; padding: 9px 12px; height: 44px; }
+#admin-manuel { width: 100%; margin-top: 10px; }
+.admin-entete { justify-content: space-between; margin: 22px 0 4px; }
+#admin-actualiser { padding: 8px 0; font-size: .91rem; font-weight: 600; color: var(--muted); }
+#admin-actualiser svg { width: 16px; }
+#admin-liste { margin: 0; padding: 0; }
+#admin-liste li { justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--line); }
+#admin-liste li:last-child { padding-bottom: 3px; }
+#admin-liste li > div:first-child { flex: 1 1 240px; min-width: 0; }
+#admin-liste strong { display: block; }
+.admin-statut { display: inline-block; font-size: .84rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; margin: 5px 6px 0 0; background: #f8ebd3; color: #74500f; }
+.admin-statut.actif { background: #e3f2ea; color: #21634b; }
+.admin-statut.expire { background: var(--pink); color: var(--red); }
+#admin-liste .admin-fin { color: var(--muted); font-size: .86rem; }
+.admin-actions { gap: 7px; }
+.admin-actions .button { font-size: .9rem; padding: 0 11px; height: 38px; }
+.admin-actions .admin-retirer { color: var(--red); }
+#admin-cible { display: block; margin: 14px 0 5px; }
+#admin-confirmation .admin-ligne { justify-content: flex-end; margin-top: 24px; }
+#admin-corps #admin-info { padding: 10px 12px; border-radius: 9px; background: #f6f5f2; margin-top: 14px; }
+#admin-corps #admin-info.echec { color: var(--red); background: var(--pink); }
+#admin-corps #admin-copie { color: #21634b; font-weight: 600; }
+@media (max-width: 560px) {
+  #admin-titre { font-size: 1.17rem; }
+  #administration .dialog-heading, #admin-corps { padding: 13px; }
+  #admin-inviter, #admin-resultat { padding: 13px; }
+  .admin-ligne { gap: 8px; }
+  .admin-ligne .button, .admin-actions .button { padding: 0 10px; flex: 1 1 auto; height: auto; min-height: 44px; }
+  .admin-actions { width: 100%; }
+  #admin-corps h3 { font-size: 1rem; }
+  .admin-entete { gap: 4px; }
+}
