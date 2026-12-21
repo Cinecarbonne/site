@@ -57,7 +57,7 @@ export function occupe(futur, id) {
   }
   return false;
 }
-async function ajouterImage(req, db, espace, reponse) {
+export async function ajouterImage(req, db, espace, reponse, chemin = '/gestion/image/') {
   const type = req.headers.get('content-type');
   if (!['image/webp','image/jpeg'].includes(type)) return reponse(415);
   if (Number(req.headers.get('content-length')) > limiteImage) return reponse(413);
@@ -67,7 +67,7 @@ async function ajouterImage(req, db, espace, reponse) {
   if (type === 'image/webp' ? !/^RIFF[\s\S]{4}WEBPVP8/.test(prefixe) : !prefixe.startsWith('\xff\xd8\xff')) return reponse(415);
   const id = randomUUID();
   const resultat = await db.set('images/' + id, octets, { onlyIfNew:true, metadata:{ espace, type } });
-  return resultat.modified ? reponse(201,'/gestion/image/' + id) : reponse(503);
+  return resultat.modified ? reponse(201,chemin + id) : reponse(503);
 }
 export async function partager(req, nom, options, espace, reponse) {
   const db = options.store();

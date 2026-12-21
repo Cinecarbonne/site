@@ -1,0 +1,87 @@
+/* Même rendu dans l'aperçu et sur les deux pages publiques. */
+.ev-carte,.ev-bandeau {
+  --ev-fond:#fffdfa; --ev-accent:#a32639; --ev-encre:#2f2424;
+  container-type:inline-size; display:block; position:relative; border-radius:17px;
+  overflow:hidden; background:var(--ev-fond); color:var(--ev-encre);
+  font: 16px/1.5 InterTight, "Inter Tight", system-ui,sans-serif;
+  text-align:left; overflow-wrap:anywhere; scroll-margin-top:16px;
+  box-shadow:0 6px 16px #21120e22; margin-bottom:22px;
+}
+.ev-foret { --ev-fond:#192820; --ev-accent:#ffcf88; --ev-encre:#fffaf0; }
+.ev-grenat { --ev-fond:#53172a; --ev-accent:#ffd2a5; --ev-encre:#fff9f4; }
+.ev-carte *, .ev-bandeau * { box-sizing:border-box; min-width:0; }
+.ev-carte img, .ev-bandeau img { display:block; width:100%; object-fit:cover; }
+.ev-corps {
+  display:grid; grid-template-areas:'intro' 'texte' 'portrait'; grid-template-columns:minmax(0,1fr);
+  padding:clamp(17px,3.3cqw,38px); gap:12px clamp(18px,3cqw,34px);
+  font-size:clamp(1rem,1.8cqw,1.22rem); line-height:1.47;
+}
+.ev-illustre { grid-template-areas:'intro' 'photos' 'texte' 'portrait'; }
+.ev-intro { grid-area:intro; }
+.ev-texte { grid-area:texte; white-space:pre-line; }
+.ev-texte:empty { display:none; }
+.ev-carte p, .ev-carte figure { margin:0; }
+.ev-carte p + p { margin-top:.75em; }
+.ev-carte a, .ev-carte a:visited { color:var(--ev-accent); font-weight:600; text-decoration:underline; text-underline-offset:.18em; }
+.ev-sur { display:block; color:var(--ev-accent); font:bold clamp(.8rem,1.6cqw,1.05rem)/1.35 InterTight,system-ui,sans-serif; text-transform:uppercase; letter-spacing:.065em; }
+.ev-carte h2,.ev-invitation strong { display:block; font:bold clamp(1.7rem,4.4cqw,3rem)/1.09 Georgia,serif; letter-spacing:-.03em; text-wrap:balance; margin:.12em 0; color:inherit; }
+.ev-creme h2 { font:800 clamp(1.5rem,3.45cqw,2.4rem)/1.1 Fixel,FixelExtraBold,system-ui,sans-serif; color:var(--ev-accent); }
+.ev-sous { display:block; font-size:1.05em; line-height:1.35; }
+.ev-carte .ev-sous { font-weight:600; margin-top:.5em; }
+.ev-portrait { grid-area:portrait; display:flex; align-items:center; gap:15px; border-top:1px solid color-mix(in srgb,var(--ev-accent) 42%,transparent); padding-top:16px; }
+.ev-portrait img { width:clamp(78px,11cqw,122px); flex:none; aspect-ratio:4/5; object-position:20% center; border-radius:9px; }
+.ev-portrait strong { display:block; color:var(--ev-accent); font:bold 1.16em/1.2 Georgia,serif; margin-bottom:5px; }
+.ev-portrait p { white-space:pre-line; }
+.ev-photos { grid-area:photos; align-self:center; }
+.ev-carte button { display:block; border:0; margin:0; padding:0; cursor:zoom-in; width:100%; background:transparent; color:inherit; }
+.ev-carte button:focus-visible { outline:3px solid var(--ev-accent); outline-offset:-4px; }
+.ev-carte figcaption { padding:7px 10px 9px; font-size:.92rem; line-height:1.3; }
+.ev-grille { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; }
+.ev-grille:has(> :only-child) { grid-template-columns:1fr; }
+.ev-grille:has(> :nth-child(2):last-child) { grid-template-columns:1fr 1fr; }
+.ev-grille img { height:clamp(100px,21cqw,260px); }
+.ev-grille > :only-child img { height:auto; max-height:430px; }
+.ev-photos.ev-grille { gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr)); }
+.ev-photos.ev-grille img { border-radius:9px; height:auto; aspect-ratio:1.3; }
+.ev-diapo figure img { max-height:580px; object-fit:contain; border-radius:12px; }
+.ev-miniatures { display:flex; gap:6px; overflow-x:auto; padding:8px 0 3px; }
+.ev-miniatures button { flex:none; width:clamp(58px,9cqw,92px); padding:2px; border:2px solid transparent; border-radius:10px; cursor:pointer; }
+.ev-miniatures button[aria-pressed=true] { border-color:var(--ev-accent); }
+.ev-miniatures img { aspect-ratio:1.35; border-radius:6px; }
+@container (min-width:570px) {
+  .ev-droite .ev-illustre,.ev-gauche .ev-illustre {
+    grid-template-columns:1fr 1.05fr; grid-template-rows:auto 1fr auto;
+    grid-template-areas:'intro photos' 'texte photos' 'portrait photos';
+  }
+  .ev-gauche .ev-illustre { grid-template-areas:'photos intro' 'photos texte' 'photos portrait'; }
+}
+@container (min-width:670px) {
+  .ev-reportage .ev-invite { grid-template-columns:1.6fr 1fr; grid-template-areas:'intro portrait' 'texte portrait'; }
+  .ev-reportage .ev-portrait { align-self:center; border-top:none; border-left:1px solid #fff4; padding:0 0 0 2cqw; }
+}
+.ev-bandeau,.ev-bandeau:hover,.ev-bandeau:visited {
+  --ev-fond:#192820; --ev-encre:#fffaf0; --ev-accent:#ffcf88;
+  margin:8px 0 12px; text-decoration:none; color:var(--ev-encre);
+}
+.ev-bandeau.ev-grenat { --ev-fond:#53172a; }
+.ev-bandeau.ev-creme { --ev-fond:#4b3324; }
+.ev-bandeau > img { position:absolute; inset:0 0 0 auto; width:61%; height:100%; }
+.ev-bandeau::before { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,var(--ev-fond) 39%,color-mix(in srgb,var(--ev-fond) 85%,transparent) 53%,transparent 86%); }
+.ev-invitation { display:block; padding:clamp(14px,2.4cqw,28px); position:relative; z-index:1; width:66%; font-size:clamp(.89rem,1.6cqw,1.13rem); }
+.ev-fleche { position:absolute; bottom:14px; right:14px; border-radius:50%; font:1.35rem/1 system-ui; padding:8px; background:#151511ad; border:1px solid; z-index:1; }
+.ev-bandeau:hover .ev-fleche { background:white; color:#24150c; }
+@container (max-width:520px) {
+  .ev-invitation { width:72%; }
+  .ev-invitation strong { font-size:clamp(1.45rem,7cqw,2rem); }
+  .ev-invitation .ev-sur { font-size:.76rem; }
+  .ev-grille img { height:27cqw; }
+}
+.ev-zoom { width:fit-content; max-width:96vw; max-height:96dvh; padding:10px; border:0; border-radius:14px; color:#fff; background:#171418; }
+.ev-zoom::backdrop { background:#151217db; }
+.ev-zoom img { display:block; width:auto; height:auto; margin:auto; max-width:90vw; max-height:73dvh; object-fit:contain; }
+.ev-zoom button { cursor:pointer; display:block; flex:none; background:#393738; color:white; border:0; border-radius:50%; width:42px; height:42px; padding:0; font:26px/1 sans-serif; }
+.ev-zoom > button { position:absolute; right:14px; top:14px; }
+.ev-zoom div { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.ev-zoom p { max-width:min(86vw,760px); margin:10px auto; font-size:1rem; text-align:center; overflow-wrap:anywhere; }
+.ev-menu-sans-photo { background:#fff3dd; object-fit:contain !important; }
+.ev-absence { text-align:center; color:#fff; margin:4em 0; }

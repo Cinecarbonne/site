@@ -26,10 +26,11 @@
       link.setAttribute('href', '#' + item.section.id);
       if (index === 0) link.setAttribute('aria-current', 'true');
 
-      var image = item.section.querySelector('img[src]');
-      if (image) {
+      var image = item.section.querySelector('.ev-photos img[src]') || item.section.querySelector('img[src]');
+      {
         var thumbnail = document.createElement('img');
-        thumbnail.src = image.src;
+        thumbnail.src = image ? image.src : '/icons/CC-192.png';
+        if (!image) thumbnail.className = 'ev-menu-sans-photo';
         thumbnail.alt = '';
         thumbnail.width = 68;
         thumbnail.height = 78;
@@ -48,12 +49,9 @@
     return nav;
   }
 
-  var menu = document.querySelector('.event-jump-nav')
-    || buildMenu(document.querySelector('[data-event-menu]'));
-  if (!menu) return;
-
-  var main = menu.parentElement;
-  var links = Array.from(menu.querySelectorAll('.event-jump-link[href^="#"]'));
+  var main = document.querySelector('[data-event-menu]');
+  if (!main) return;
+  var menu, links = [];
 
   function select(id, updateUrl) {
     var link = links.find(function (item) { return item.getAttribute('href') === '#' + id; });
@@ -70,19 +68,21 @@
     return true;
   }
 
-  links.forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      var id = link.getAttribute('href').slice(1);
-      if (!select(id, true)) return;
-      event.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    });
-  });
-
-  var initialId = window.location.hash.slice(1);
-  if (initialId && select(initialId, false)) {
-    requestAnimationFrame(function () { window.scrollTo({ top: 0, behavior: 'auto' }); });
+  function reconstruire() {
+    if (menu) menu.remove();
+    menu = buildMenu(main);
+    links = menu ? Array.from(menu.querySelectorAll('.event-jump-link')) : [];
+    select(window.location.hash.slice(1), false);
   }
+  main.addEventListener('click', function (event) {
+    var link = event.target.closest('.event-jump-link');
+    if (!link || !select(link.getAttribute('href').slice(1), true)) return;
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
+  main.addEventListener('encarts-changes',reconstruire);
+  reconstruire();
+  if (window.location.hash && links.length) requestAnimationFrame(function () { window.scrollTo({ top: 0, behavior: 'auto' }); });
 
   window.addEventListener('hashchange', function () {
     select(window.location.hash.slice(1), false);

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/navigation.css?v=20261206-01">
   <link rel="stylesheet" href="css/evenement-menu.css?v=20261206-01">
   <link rel="stylesheet" href="css/chemins.css?v=20261213-05">
+  <link rel="stylesheet" href="css/encarts.css?v=1">
   <style>
     @font-face {
       font-family: "KeedyBold";
@@ -123,7 +124,7 @@
       </nav>
     </div>
     <main class="event-content" role="main" data-event-menu>
-      <article class="chemins-event" id="les-chemins-de-nos-vies" aria-labelledby="chemins-title">
+      <article class="chemins-event" id="les-chemins-de-nos-vies" data-encart="les-chemins-de-nos-vies" aria-labelledby="chemins-title">
         <div class="chemins-stills">
           <span class="chemins-birds">
             <img src="images/chemins-guepiers.webp" width="1920" height="1080" alt="Trois guêpiers d’Europe au plumage bleu et or sur une branche.">
@@ -152,7 +153,7 @@
           </span>
         </div>
       </article>
-      <div class="event-banner recruit-banner" id="recrutement" role="region" aria-labelledby="recrutement-title">
+      <div class="event-banner recruit-banner" id="recrutement" data-encart="recrutement" role="region" aria-labelledby="recrutement-title">
         <h2 class="event-banner-title" id="recrutement-title">Le cinéma recrute</h2>
         <img class="recruit-photo" src="images/recrutement-guichet-bd-raye-768.webp" width="1536" height="1024"
           srcset="images/recrutement-guichet-bd-raye-768.webp 768w, images/recrutement-guichet-bd-raye-1152.webp 1152w, images/recrutement-guichet-bd-raye.webp 1536w"
@@ -168,7 +169,11 @@
     </main>
   </div>
   <script src="js/liens-festival.js?v=20261206-01" defer></script>
-  <script src="js/evenement-menu.js?v=20261206-01" defer></script>
+  <script src="js/evenement-menu.js?v=2" defer></script>
+  <script src="js/seances.js?v=20261108-01" defer></script>
+  <script src="js/fiche-evenement.js?v=1" defer></script>
+  <script src="js/encarts.js?v=1" defer></script>
+  <script src="js/evenements-publics.js?v=1" defer></script>
 </body>
 
 </html>

@@ -2,6 +2,7 @@ import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { partager } from './partage.mjs';
 import { publication } from './publication.mjs';
+import { gererEvenements } from './evenements.mjs';
 import { administration, administrateur, autorise, invitationPour, normaliserEmail } from './administration.mjs';
 export { invitationPour };
 
@@ -111,13 +112,15 @@ export function pages(options) {
     const url = new URL(req.url);
     if (url.origin !== origine || !/^\/gestion(?:\/|$)/.test(url.pathname)) return reponse(404);
     const nom = url.pathname.slice('/gestion/'.length).replace(/\/$/, '');
-    if (nom === 'administration' || nom === 'publication' || nom === 'partages' || nom === 'image' || nom.startsWith('image/')) {
+    const evenement = nom === 'encarts' || nom === 'illustration' || nom.startsWith('illustration/');
+    if (evenement || nom === 'administration' || nom === 'publication' || nom === 'partages' || nom === 'image' || nom.startsWith('image/')) {
       if (!['GET', 'POST'].includes(req.method)) return reponse(405);
       if (req.method === 'POST' && req.headers.get('origin') !== origine) return reponse(403);
       try {
         const s = await session(req, options);
         if (!s) return reponse(401);
-        if ((nom === 'administration' || nom === 'publication' || nom === 'partages' || req.method === 'POST') && req.headers.get('x-espace') !== s.compte.espace) return reponse(403);
+        if ((nom === 'encarts' || nom === 'administration' || nom === 'publication' || nom === 'partages' || req.method === 'POST') && req.headers.get('x-espace') !== s.compte.espace) return reponse(403);
+        if (evenement) return await gererEvenements(req,nom,options,s.compte.espace,reponse);
         if (nom === 'administration') return await administration(req,options,s,reponse);
         if (nom === 'publication') {
           // Chaque invitation active donne le droit de publier et de revenir au dernier état.
@@ -134,6 +137,15 @@ export function pages(options) {
       const type = nom.endsWith('.html') ? 'text/html' : nom.endsWith('.js') ? 'text/javascript' : 'text/css';
       let contenu = await options.lire(nom);
       if (compte) {
+        const ev = url.pathname.replace(/\/$/,'') === '/gestion/evenements';
+        if (ev) {
+          contenu = contenu.replace('Programme · Gestion','Événements · Gestion')
+            .replace(/<!--PROGRAMME-->[\s\S]*?<!--FIN-PROGRAMME-->/g,'')
+            .replace('<!--OUTILS-->', '<link rel="stylesheet" href="/css/encarts.css?v=1"><link rel="stylesheet" href="/gestion/evenements.css"><script defer src="/js/fiche-evenement.js?v=1"></script><script defer src="/js/encarts.js?v=1"></script><script defer src="/gestion/evenements.js"></script>');
+          contenu = contenu.replace('<!--EVENEMENTS-->',await options.lire('evenements.html'));
+        }
+        contenu = contenu.replaceAll('%%RUBRIQUE%%',ev ? 'Événements' : 'Programme')
+          .replace('%%P%%',ev ? 'false' : 'page').replace('%%E%%',ev ? 'page' : 'false');
         const admin = administrateur(options.invitations,compte);
         contenu = contenu.replace(/<!--ADMIN-->([\s\S]*?)<!--FIN-ADMIN-->/g, admin ? '$1' : '');
         contenu = contenu.replace('%%ESPACE%%', compte.espace)
@@ -146,9 +158,9 @@ export function pages(options) {
       if (communs.has(nom)) return await fichier(nom);
       if (nom === 'invitation') return await fichier('connexion.html');
       const reserve = nom === 'administration.js' || nom === 'administration.css';
-      if (nom && nom !== 'session' && !prives.has(nom) && !reserve) return reponse(404);
+      if (nom && nom !== 'session' && !prives.has(nom) && !reserve && !['evenements','evenements.js','evenements.css'].includes(nom)) return reponse(404);
       const s = await session(req, options);
-      if (!nom) return s ? await fichier('index.html', s.compte) : await fichier('connexion.html');
+      if (!nom || nom === 'evenements') return s ? await fichier('index.html', s.compte) : await fichier('connexion.html');
       if (!s) return reponse(401);
       if (reserve && !administrateur(options.invitations,s.compte)) return reponse(403);
       if (nom === 'session') return reponse(200, s.compte.espace);

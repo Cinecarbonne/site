@@ -3,6 +3,14 @@
   if (!/^[\w-]{43}$/.test(document.body.dataset.espace)) return location.replace('/gestion/');
   document.body.hidden = false;
   const menu = document.getElementById('compte');
+  const rubriques = document.getElementById('rubriques');
+  addEventListener('click',e=>{ if (!rubriques.contains(e.target)) rubriques.open = false; });
+  addEventListener('keydown',e=>{
+    if (e.key === 'Escape' && rubriques.open) {
+      rubriques.open = false;
+      rubriques.querySelector('summary').focus();
+    }
+  });
   const bouton = document.getElementById('sortir');
   const canal = 'BroadcastChannel' in window ? new BroadcastChannel('gestion-session') : null;
   const quitter = () => {

@@ -57,7 +57,7 @@
       if (r.status === 204) {
         mot.value = bis.value = '';
         if ('BroadcastChannel' in window) new BroadcastChannel('gestion-session').postMessage('connexion');
-        return location.replace('/gestion/');
+        return location.replace(location.pathname.replace(/\/$/,'') === '/gestion/evenements' ? '/gestion/evenements' : '/gestion/');
       }
       if (r.status === 429) erreur.textContent = 'Trop de tentatives. Réessaie dans une minute.';
       else if (r.status >= 500) throw new Error();

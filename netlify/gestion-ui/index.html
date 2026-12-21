@@ -11,11 +11,14 @@
   <link rel="stylesheet" href="/gestion/publication.css">
   <script defer src="/gestion/session.js"></script>
   <script defer src="/js/seances.js"></script>
+  <!--OUTILS-->
+  <!--PROGRAMME-->
   <script defer src="/gestion/local.js"></script>
   <script defer src="/gestion/partage.js"></script>
   <script defer src="/gestion/gestion.js"></script>
   <script defer src="/gestion/publication.js"></script>
   <script defer src="/gestion/edition.js"></script>
+  <!--FIN-PROGRAMME-->
   <!--ADMIN-->
   <link rel="stylesheet" href="/gestion/administration.css">
   <script defer src="/gestion/administration.js"></script>
@@ -43,7 +46,17 @@
   <header>
     <div class="bar">
       <div class="brand"><img src="/icons/CC-192.png" width="43" height="43" alt=""><span>Ciné Carbonne</span></div>
-      <span class="space">Gestion</span>
+      <details id="rubriques">
+        <summary class="button" aria-label="Changer de rubrique · %%RUBRIQUE%%" title="Changer de rubrique">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>%%RUBRIQUE%%</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav aria-label="Rubriques de gestion">
+          <a href="/gestion/" aria-current="%%P%%"><svg aria-hidden="true"><use href="#i-date"/></svg>Programme</a>
+          <a href="/gestion/evenements" aria-current="%%E%%"><svg aria-hidden="true"><use href="#i-photo"/></svg>Événements</a>
+        </nav>
+      </details>
+      <!--PROGRAMME-->
       <div class="switch" aria-label="Mode d’affichage" role="group">
         <button id="read" aria-pressed="true"><svg aria-hidden="true"><use href="#i-eye"/></svg>Lecture</button>
         <button id="edit" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-edit"/></svg>Édition</button>
@@ -56,6 +69,7 @@
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
         <span>Publication</span><strong id="nb-publication" hidden></strong>
       </button>
+      <!--FIN-PROGRAMME-->
       <details id="compte">
         <summary class="button" aria-label="Mon compte et déconnexion">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
@@ -76,6 +90,8 @@
       </details>
     </div>
   </header>
+  <!--EVENEMENTS-->
+  <!--PROGRAMME-->
   <div id="warning" role="alert" hidden></div>
   <div id="storage-error" role="alert" hidden></div>
   <main>
@@ -133,6 +149,7 @@
       </div>
     </aside>
   </main>
+  <!--FIN-PROGRAMME-->
   <!--ADMIN-->
   <dialog id="administration" aria-labelledby="admin-titre">
     <div class="dialog-heading">
@@ -181,6 +198,7 @@
     </div>
   </dialog>
   <!--FIN-ADMIN-->
+  <!--PROGRAMME-->
   <dialog id="publication" aria-labelledby="titre-publication">
     <div class="dialog-heading">
       <h2 id="titre-publication">Publication sur le site</h2>
@@ -255,5 +273,6 @@
       <button class="round" id="next" aria-label="Photo suivante"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
     </div>
   </dialog>
+  <!--FIN-PROGRAMME-->
 </body>
 </html>

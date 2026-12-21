@@ -1,0 +1,41 @@
+  <div id="ev-alerte" role="alert" hidden></div>
+  <main id="atelier">
+    <aside id="ev-catalogue">
+      <div class="ev-entete"><h1>Événements</h1><button id="ev-actualiser" class="round" title="Actualiser les événements" aria-label="Actualiser les événements"><svg aria-hidden="true"><use href="#i-refresh"/></svg></button></div>
+      <button class="button primary" id="ev-creer" disabled><svg aria-hidden="true"><use href="#i-plus"/></svg>Créer un événement</button>
+      <div id="ev-liste" aria-label="Événements disponibles"></div>
+      <div id="ev-validations"></div>
+    </aside>
+    <section id="ev-apercu">
+      <div class="ev-entete"><h2>Aperçu</h2>
+        <div class="ev-outils">
+          <button id="ev-telephone" class="button" aria-pressed="false" title="Aperçu téléphone">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>Téléphone
+          </button>
+          <button class="round" id="ev-grand" aria-label="Agrandir l’aperçu" title="Agrandir l’aperçu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+        </div>
+      </div>
+      <div id="ev-scene"><div id="ev-rendu"></div></div>
+    </section>
+    <section id="ev-edition" aria-label="Modifier l’événement">
+      <div class="ev-entete"><h2>Modifier l’encart</h2><span id="ev-sauve" role="status">Chargement…</span></div>
+      <div id="ev-sections" class="ev-outils">
+        <button data-volet="texte">Texte</button><button data-volet="photos">Photos</button>
+        <button data-volet="style">Mise en page</button><button data-volet="bandeau">Bandeau</button>
+      </div>
+      <div id="ev-champs"></div>
+    </section>
+  </main>
+  <nav id="ev-mobile" aria-label="Panneaux de l’éditeur">
+    <button data-vue="liste">Événements</button><button data-vue="apercu">Aperçu</button><button data-vue="editer">Modifier</button>
+  </nav>
+  <dialog id="ev-dialogue" aria-labelledby="ev-question">
+    <div class="dialog-heading"><h2 id="ev-question"></h2><button class="round" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div id="ev-contenu"></div>
+    <p id="ev-message" role="alert" hidden></p>
+    <div id="ev-actions"></div>
+  </dialog>
+  <dialog id="ev-plein" aria-label="Aperçu agrandi">
+    <div class="dialog-heading"><h2>Aperçu sur le site</h2><button class="round" aria-label="Fermer l’aperçu"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div id="ev-grand-rendu"></div>
+  </dialog>
